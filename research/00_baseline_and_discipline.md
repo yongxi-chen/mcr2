@@ -60,3 +60,11 @@
 ## 8. 第四批材料状态更新（2026-12-24）
 
 用户已把两个项目的完整代码目录打包为 `paper1.zip`/`paper2.zip` 推送到本分支（提交 `c6a472b`）。已解压落位至 `zentropy_project/paper1|paper2/`，此前附件的 `shared/` 模块、`data_manifest.json` 与三份结果 JSON 一并归位。**包内不含任何 results 文件**：论文一 `run_multiseed.py`（10 种子协议）、`run_k_selection.py`、`sample_size_curves.py`、`diagnose_corr_sign.py` 与论文二 `recursive_tree_learning.py`、`multiseed_symmetric.py`、`compare_identifiable.py`、`compare_partitions.py`、`diagnostics.py`、`run_baselines.py`、`difficulty_baselines.py` 的代码已全部审完（论文一 §8、论文二 §12），数值层面仍缺：论文一全部结果（仅 high-dim 一组 JSON 已有）、论文二除 direct-Q/hybrid 根节点两组之外的全部结果，以及 `shared/coding_rate.py` 独立文件与依赖锁定。冻结结论（§6）与待决定义（§7）不变；补齐数值前不升级任何表述等级。
+
+## 9. 第五批状态更新：数值证据到齐后的冻结表修订（2026-12-24）
+
+`results.zip` + `shared.zip` 补齐了两篇论文的全部结果 JSON/MD 与 `shared/coding_rate.py`（重复项逐字节一致）。冻结表（§6）按证据升级如下，仍全部为探索性（已看种子不得再作确认性检验）：
+
+- **论文一**：以 10 种子 multiseed 支持"标量 Z 在 prob/prob_corner 任务上即使有分解对照 1.000 也停留在机会水平"（量级限定于该两类任务；corr/corr_sign 上标量与分解向量同为弱信号）。"未见优于强协方差基线"由 multiseed 加强：F6（prob_group_cov）在 corr/corr_sign 上以配对差 +0.34/+0.25（均 10/10 胜）压倒全部编码率特征，null 配置全部特征无假阳性。新增冻结负结论：**ΔR 与 ΔR−H 均不能作 K 选择规则**（5/5 分别选 K=6 与 K=1，真值 K=4；BIC/val_loglik 5/5 正确）。corr_sign 上 Version B 优于 Version A 的 prob 差异，机制确认为 GMM 责任度泄漏（诊断数值支持），叙事必须标注为分布失配信号。R 估计的 plug-in 偏差 ≈ −21/n 已分离确证。
+- **论文二**：对称族候选并列由"仅理论"升级为"理论 + 20 种子候选层 empirical"（配对差 CI 含 0，胜率约半），且在完整树学习中复现（细 ARI 0.960、粗 vs 语义 ARI≈0）。新增边界结论（探索性）：**ΔR 置换接受准则在均值几何族上拒绝真根划分（Δ≈0.02–0.03 与置换噪声同量级），直接最大化 ΔR 的 soft gate 在该族上粗 ARI≈0**；递归 GMM 在 identifiable 子空间族上可达细 ARI 0.843，但 soft gate 细层（0.614）始终弱于 GMM 子节点，hybrid β 与 direct-Q 的既有负结论不变。ΔR−H>0 被 oracle 表数值证伪（真节点全为负）。
+- 仍缺：依赖版本锁定、参数选择记录（参数选择过程 Q5）；§7 两项定义待决事项继续 pending（中心化口径、论文二 inductive 定位），本批数值不改变之。

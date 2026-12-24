@@ -158,3 +158,19 @@ $$\log\det(I+cM)=\log\det(I+c\Sigma)+\log\!\big(1+c\,\mu^\top(I+c\Sigma)^{-1}\mu
 - **`run_experiments.py`（paper1）**：仅串联 easy+corr 数据生成与 `run_baselines`；control 数据须先手动跑 `make_control_windows.py`（run_baselines 本身会扫描三个组目录）。流程上的小不一致，记录在案。
 
 至此论文一代码侧缺口只剩三项：`shared/coding_rate.py` 独立文件、上述全部结果数值、multiseed 之外的重复维度设置说明（如有）。代码协议层面的审计已覆盖论文一全部已交脚本。
+
+## 9. 第五批材料审计：全部结果数值到齐（2026-12-24，`results.zip` + `shared.zip`）
+
+本批补齐此前列出的全部缺失数值，并闭合 `shared/coding_rate.py` 缺口。重复项哈希核验：`generate_data.py`、`metrics.py`、`data_manifest.json`、已到齐的三组结果、旧 PDF 审计包与嵌套 `paper2_static_audit_bundle.zip` 均逐字节一致，无漂移。已落位 `zentropy_project/results/paper1/`（含 `easy_v1/`、`corr_v1/`、`control_v1/`、`archive_first_run/` 子目录）与 `zentropy_project/shared/`。仍缺依赖版本锁定（Q4）与参数选择记录（Q5）；本批所有已看种子此后均为探索性证据，确认性结论需要新种子。
+
+- **`shared/coding_rate.py`**：未中心化二阶矩 + `0.5*logdet(I + (d/eps^2) M)`，与 PDF 逐字文本一致（§2 的公式与实现 now 以独立文件为准）。`results/coding_rate_checks.json`：8 项断言全过（零数据速率 0、正交不变差 1.8e-15、ε 单调、整数权重=复制、单组 Δ=0 等）；ε=0.5 速率与 2 倍尺度速率相等（13.7937）是 `d/eps^2` 尺度等价的解析恒等式，数值吻合。
+- **`multiseed_summary.json`（10 数据种子 100–109 × 5 配置 × A/B）已验**：逐种子 `values` 数组复算 mean/std 与存储值最大差为 0；`stats`/`cov_full`/`whole_rate` 的 A/B 逐种子值完全相同（与定义一致）。关键结果（test ACC，10 种子）：
+  - `prob_new`/`prob_corner`：prob、zentropy_vector、zentropy_decomposed、stats 均为 1.000（全部种子），scalar 分别 0.486/0.495（机会水平），leaf_rates 0.881/0.944。**标量 Z 在这两类任务上丢失信息的结论获得 10 种子 empirical 支持**（此前仅总体分析）。
+  - `corr_rho0.6`：`prob_group_cov`（F6，148 维，强基线）A/B = 0.948/0.945 碾压其余一切；编码率类特征最高 prob_weighted_entropy_Z 仅 0.591/0.610；B 版 prob_group_cov − prob_plus_rates 配对差 +0.338，95% CI [0.299, 0.377]，10/10 胜。decomposed 0.547/0.543。
+  - `corr_sign_rho0.6`：F6 = 0.993/0.990 同样碾压（配对差 +0.253，CI [0.229, 0.276]，10/10）。**Version B 的 prob 单独达 0.717，显著高于 Version A（真组分）的 0.493，配对差 +0.223，CI [0.184, 0.263]，10/10**；leaf_rates 则相反（A 0.741 > B 0.642，差 −0.099，CI [−0.115, −0.083]）；decomposed B 0.687 > A 0.622（+0.065，CI [0.026, 0.104]）也含此泄漏成分。机制由 `gmm_responsibility_shift` 诊断证实：同一真组分在两状态下对"错误"GMM 组分的平均责任度系统性不同（A1→GMM2：0.112 vs 0.052；A2→GMM0：0.050 vs 0.111），即部署版 prob 特征利用的是 GMM 责任度泄漏，不是真组分配置概率。论文叙事必须披露这一区别——这是"Version B 有时优于 oracle A"的真实原因，且它是一种分布失配信号，不是配置概率的估计优势。
+  - `null`：全部 13 特征组均值 ∈ [0.484, 0.528]，无假阳性；对 0.5 的单样本 t 最大 |t|=2.02（entropy，B 版），低于 t₉ 临界值 2.262（未校正多重性）。熵类特征的轻微正偏（t≈1.7–2.0）仅作探索性记录。
+  - GMM 组分恢复（test 窗，诊断量）：ARI prob_new 0.908、corr 0.838、corr_sign 0.849、prob_corner 0.992、null 0.906。
+- **`k_selection`（prob 任务，种子 100–104，池化观测口径）**：BIC 与 val 平均loglik 均 5/5 选真值 K=4；**ΔR 规则 5/5 选 K=6**（ΔR 随 K 单调增：种子100 为 0→0.234(K=4)→0.246(K=6)）；**ΔR−H 规则 5/5 选 K=1**（各 K 处 ΔR−H≤0，而 K=1 时 ΔR−H=0 按构造，规则退化）。两个 ΔR 准则作为 K 选择规则在本族上结构性失败，BIC/val_loglik 正常工作。引用须注池化观测把窗内相关当独立（有效样本量被高估），但选择方向不受此影响。
+- **`sample_size_curves`（corr/corr_sign，5 种子，n=20..500）**：F6 在全部 n、两任务、两版本上均占优（corr A：0.708→0.998；corr_sign A：0.880→1.000），编码率特征随 n 改善但始终落后。估计误差分离后结论清晰：**Version A 的 R_bias ≈ −21/n 近乎精确成立**（bias×n 在 −20.5..−21.8），bias² 占 RMSE² 的份额由 n=20 的 80% 降至 n=500 的 19%；p_bias≈0；Version B 的 RMSE 略低于 A（软责任收缩）但 bias 同量级。池化 bias/variance 混杂的问题在本设计中已可分离，解读 high-dim 实验时应类推使用。
+- **`corr_sign_diagnostics`**：理论值复现 §3.2 公式（A1 未中心化速率两状态同为 5.056335，中心化全同 3.241856；A2 未中心化 4.297158 vs 4.565687）。逐窗经验均值有向下 plug-in 偏差（中心化约 2.95 vs 理论 3.24），但状态差序保持（A2 未中心化经验差 0.238 vs 理论 0.269；A1 经验差 0.013≈0）。第 7.2 节的漂移解释得到直接数值支持。
+- **单次运行文件**（`easy_v1/`、`corr_v1/`、`control_v1/` 的 `paper1_windows_*.json`、聚合 `all_results_summary.json`/`summary.md`、`archive_first_run/`）：均为单划分结果（test 120 窗），`seed` 字段记录不一致（null/100/101），已被 multiseed 覆盖，状态记为 exploratory single-run / archive，不得再引用为证据。`feature_definitions.json` 再次确认仅 F6 在 val 上调 C 的不对称性（论文须披露）。

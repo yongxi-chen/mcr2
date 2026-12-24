@@ -1,0 +1,102 @@
+{
+  "task": "corr_sign_rho0.6",
+  "split": "test windows only",
+  "gmm_fit": "training windows only; raw observations; n_components=4, covariance_type=full, random_state=0, n_init=5",
+  "by_true_component_and_state": {
+    "A1": {
+      "0": {
+        "n_observations": 1466,
+        "mean_gmm_responsibilities": [
+          0.888469820208778,
+          2.3806009044242296e-20,
+          0.11153017963815824,
+          1.5306256217051864e-10
+        ]
+      },
+      "1": {
+        "n_observations": 1454,
+        "mean_gmm_responsibilities": [
+          0.9480836794827551,
+          2.8120902687412046e-18,
+          0.051916317631668096,
+          2.8855773720049894e-09
+        ]
+      }
+    },
+    "A2": {
+      "0": {
+        "n_observations": 1501,
+        "mean_gmm_responsibilities": [
+          0.04954581254781096,
+          6.962498654291591e-09,
+          0.9454829951472408,
+          0.004971185342449078
+        ]
+      },
+      "1": {
+        "n_observations": 1490,
+        "mean_gmm_responsibilities": [
+          0.11079127712513517,
+          1.7178705306191067e-11,
+          0.8888011602596403,
+          0.00040756259804487034
+        ]
+      }
+    },
+    "B1": {
+      "0": {
+        "n_observations": 1528,
+        "mean_gmm_responsibilities": [
+          5.396337133203093e-09,
+          0.08972197345445199,
+          0.0025558359022077,
+          0.9077221852470025
+        ]
+      },
+      "1": {
+        "n_observations": 1524,
+        "mean_gmm_responsibilities": [
+          2.8742809269002398e-08,
+          0.09106358152998398,
+          0.0027289439804630377,
+          0.9062074457467453
+        ]
+      }
+    },
+    "B2": {
+      "0": {
+        "n_observations": 1505,
+        "mean_gmm_responsibilities": [
+          1.924158837287936e-20,
+          0.9211879701914786,
+          2.8286881579897278e-11,
+          0.07881202978023535
+        ]
+      },
+      "1": {
+        "n_observations": 1532,
+        "mean_gmm_responsibilities": [
+          4.810666601596472e-19,
+          0.9171056436267011,
+          1.1099046721725957e-10,
+          0.0828943562623071
+        ]
+      }
+    }
+  },
+  "window_component_probability_by_state": {
+    "0": [
+      0.229477504884323,
+      0.2539138468378812,
+      0.2644297560611157,
+      0.25217889221668005
+    ],
+    "1": [
+      0.257265452781403,
+      0.25729779071889997,
+      0.2339931609032622,
+      0.25144359559643475
+    ]
+  },
+  "note": "A change across states for the same true component indicates that GMM responsibilities mix true group membership with within-group distribution mismatch."
+}

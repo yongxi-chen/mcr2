@@ -1,0 +1,1761 @@
+{
+  "config": {
+    "p_min": 0.05,
+    "n_perm": 100,
+    "init_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "steps": 300,
+    "lr": 0.02,
+    "lambda_mass": 10.0,
+    "splits": "60% train / 10% val_select / 10% val_evaluate / 20% test"
+  },
+  "results": {
+    "identifiable_shared": {
+      "0": {
+        "recursive_kmeans": {
+          "runtime_s": 0.05510592460632324,
+          "root_info": {
+            "delta": 0.05914185629592916,
+            "perm_q95": 0.05857647653634161,
+            "score": 0.0005653797595875504,
+            "mass_min": 0.465,
+            "mass_max": 0.535
+          },
+          "child_info": {
+            "0": {
+              "n_train": 648,
+              "n_val_select": 93,
+              "accepted": true,
+              "score": 0.5518300216020222,
+              "delta": 0.7235661830749409,
+              "mass_min": 0.4946236559139785
+            },
+            "1": {
+              "n_train": 552,
+              "n_val_select": 107,
+              "accepted": true,
+              "score": 0.4755090059660445,
+              "delta": 0.5731345712866323,
+              "mass_min": 0.32710280373831774
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.007123142384565851,
+            "coarse_nmi": 0.008776053773380916,
+            "fine_ari": 0.19743504193958125,
+            "fine_nmi": 0.3052013040542553,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.0005251229563467673,
+            "coarse_nmi": 0.002189218325784209,
+            "fine_ari": 0.1904124369411049,
+            "fine_nmi": 0.2813795251107206,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.1004030704498291,
+          "root_info": {
+            "delta": 0.8213444252996864,
+            "perm_q95": 0.08252935479476134,
+            "score": 0.7388150705049251,
+            "mass_min": 0.49247803000053736,
+            "mass_max": 0.5075219699994628
+          },
+          "child_info": {
+            "0": {
+              "n_train": 605,
+              "n_val_select": 98,
+              "accepted": true,
+              "score": 0.3740687703797057,
+              "delta": 0.44529297788419253,
+              "mass_min": 0.49436043593732093
+            },
+            "1": {
+              "n_train": 595,
+              "n_val_select": 102,
+              "accepted": true,
+              "score": 0.35660437395328426,
+              "delta": 0.39847048446196576,
+              "mass_min": 0.4822058129846009
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9799995050507551,
+            "coarse_nmi": 0.9595659056988861,
+            "fine_ari": 0.7786784717512606,
+            "fine_nmi": 0.7758454927413713,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9701501903171991,
+            "coarse_nmi": 0.936886499916614,
+            "fine_ari": 0.8115593122672309,
+            "fine_nmi": 0.7818601073831708,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 5.032310724258423,
+          "root_info": {
+            "delta": 0.8185153114367014,
+            "perm_q95": 0.07652648353184863,
+            "score": 0.7419888279048528,
+            "mass_min": 0.4985771017969613,
+            "mass_max": 0.5014228982030388,
+            "init_idx": 4
+          },
+          "child_info": {
+            "0": {
+              "n_train": 613,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.3951233460977109,
+              "delta": 0.44683240726421314,
+              "mass_min": 0.36544665762536
+            },
+            "1": {
+              "n_train": 587,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.36246738804527884,
+              "delta": 0.410924012674323,
+              "mass_min": 0.47191873648390503
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9406015451507348,
+            "coarse_nmi": 0.8888430835988428,
+            "fine_ari": 0.6618082133923565,
+            "fine_nmi": 0.7098830831137476,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9310523067645936,
+            "coarse_nmi": 0.8798441918533495,
+            "fine_ari": 0.613417666171102,
+            "fine_nmi": 0.6551726047748274,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      },
+      "1": {
+        "recursive_kmeans": {
+          "runtime_s": 0.013119935989379883,
+          "root_info": {
+            "delta": 0.01077792453271087,
+            "perm_q95": 0.05570253169518027,
+            "score": -0.0449246071624694,
+            "mass_min": 0.415,
+            "mass_max": 0.585
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.0858910083770752,
+          "root_info": {
+            "delta": 0.7311036774577842,
+            "perm_q95": 0.06479375599079772,
+            "score": 0.6663099214669864,
+            "mass_min": 0.499734136796423,
+            "mass_max": 0.5002658632035769
+          },
+          "child_info": {
+            "0": {
+              "n_train": 600,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.30636462809260145,
+              "delta": 0.3424900586067152,
+              "mass_min": 0.4335819564730076
+            },
+            "1": {
+              "n_train": 600,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.3252163012980612,
+              "delta": 0.38413233937231483,
+              "mass_min": 0.49370243440124995
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9406015451507348,
+            "coarse_nmi": 0.8888430835988428,
+            "fine_ari": 0.8100994143268835,
+            "fine_nmi": 0.7957422819639186,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9505009701941751,
+            "coarse_nmi": 0.9064836386360893,
+            "fine_ari": 0.8227548363221929,
+            "fine_nmi": 0.7997700735381396,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.145770072937012,
+          "root_info": {
+            "delta": 0.7311783782627646,
+            "perm_q95": 0.059966005598765526,
+            "score": 0.671212372663999,
+            "mass_min": 0.4790677961560004,
+            "mass_max": 0.5209322038439995,
+            "init_idx": 0
+          },
+          "child_info": {
+            "0": {
+              "n_train": 569,
+              "n_val_select": 95,
+              "accepted": true,
+              "score": 0.3670910991461802,
+              "delta": 0.4227806764504236,
+              "mass_min": 0.42879129740421007
+            },
+            "1": {
+              "n_train": 631,
+              "n_val_select": 105,
+              "accepted": true,
+              "score": 0.3490602417740743,
+              "delta": 0.3958716128272839,
+              "mass_min": 0.4135044950763959
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9212046771339222,
+            "coarse_nmi": 0.8782063702756282,
+            "fine_ari": 0.674667000912437,
+            "fine_nmi": 0.7003719453219077,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9310524107055198,
+            "coarse_nmi": 0.8900706416249017,
+            "fine_ari": 0.5987077990079482,
+            "fine_nmi": 0.6402511264754689,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      },
+      "2": {
+        "recursive_kmeans": {
+          "runtime_s": 0.012757062911987305,
+          "root_info": {
+            "delta": 0.047345982469423564,
+            "perm_q95": 0.06681875078133093,
+            "score": -0.019472768311907362,
+            "mass_min": 0.445,
+            "mass_max": 0.555
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.0869448184967041,
+          "root_info": {
+            "delta": 0.8279554355349905,
+            "perm_q95": 0.06783064230744622,
+            "score": 0.7601247932275443,
+            "mass_min": 0.4940298712062933,
+            "mass_max": 0.5059701287937066
+          },
+          "child_info": {
+            "0": {
+              "n_train": 597,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.3271346826899771,
+              "delta": 0.37648322087744024,
+              "mass_min": 0.4891934430122448
+            },
+            "1": {
+              "n_train": 603,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.3671609163082752,
+              "delta": 0.41237279667907956,
+              "mass_min": 0.4642898148456467
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9799995050507551,
+            "coarse_nmi": 0.9595659056988861,
+            "fine_ari": 0.848006159274653,
+            "fine_nmi": 0.8338302519635455,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9701501903171991,
+            "coarse_nmi": 0.936886499916614,
+            "fine_ari": 0.8911160629423925,
+            "fine_nmi": 0.8693881228598646,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.135050058364868,
+          "root_info": {
+            "delta": 0.8239118877674119,
+            "perm_q95": 0.0645670002643873,
+            "score": 0.7593448875030245,
+            "mass_min": 0.49505456925582014,
+            "mass_max": 0.5049454307441799,
+            "init_idx": 0
+          },
+          "child_info": {
+            "0": {
+              "n_train": 616,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.39037371017833655,
+              "delta": 0.4371976130314801,
+              "mass_min": 0.44649821525092137
+            },
+            "1": {
+              "n_train": 584,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.3122268293004188,
+              "delta": 0.37176377974940467,
+              "mass_min": 0.4569775979704767
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9799995050507551,
+            "coarse_nmi": 0.9595659056988861,
+            "fine_ari": 0.7103262275095135,
+            "fine_nmi": 0.7425631654741923,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9310524107055198,
+            "coarse_nmi": 0.8900706416249017,
+            "fine_ari": 0.6263183639757106,
+            "fine_nmi": 0.6556055867162839,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      },
+      "3": {
+        "recursive_kmeans": {
+          "runtime_s": 0.013039112091064453,
+          "root_info": {
+            "delta": 0.015713702748624492,
+            "perm_q95": 0.0639101578439587,
+            "score": -0.04819645509533421,
+            "mass_min": 0.485,
+            "mass_max": 0.515
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.08436727523803711,
+          "root_info": {
+            "delta": 0.794303991563488,
+            "perm_q95": 0.06597951256616905,
+            "score": 0.7283244789973189,
+            "mass_min": 0.4987084680379858,
+            "mass_max": 0.5012915319620141
+          },
+          "child_info": {
+            "0": {
+              "n_train": 602,
+              "n_val_select": 99,
+              "accepted": true,
+              "score": 0.3246527485129209,
+              "delta": 0.36871236577382716,
+              "mass_min": 0.4981059275089452
+            },
+            "1": {
+              "n_train": 598,
+              "n_val_select": 101,
+              "accepted": true,
+              "score": 0.32801193940267037,
+              "delta": 0.3675493237495773,
+              "mass_min": 0.4790006089887947
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9406015451507348,
+            "coarse_nmi": 0.8888430835988428,
+            "fine_ari": 0.7448723154343017,
+            "fine_nmi": 0.7343820087620115,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9603005124873084,
+            "coarse_nmi": 0.9210733840828645,
+            "fine_ari": 0.8779163956689838,
+            "fine_nmi": 0.851672563714301,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.222506999969482,
+          "root_info": {
+            "delta": 0.7932170617306706,
+            "perm_q95": 0.06404765363903978,
+            "score": 0.7291694080916309,
+            "mass_min": 0.4729744049474411,
+            "mass_max": 0.5270255950525589,
+            "init_idx": 4
+          },
+          "child_info": {
+            "0": {
+              "n_train": 576,
+              "n_val_select": 94,
+              "accepted": true,
+              "score": 0.3106717088578597,
+              "delta": 0.368999578379702,
+              "mass_min": 0.4999247059029062
+            },
+            "1": {
+              "n_train": 624,
+              "n_val_select": 106,
+              "accepted": true,
+              "score": 0.3231775415955003,
+              "delta": 0.3677651281034784,
+              "mass_min": 0.4000748501578279
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9212046771339222,
+            "coarse_nmi": 0.8782063702756282,
+            "fine_ari": 0.6022653345802901,
+            "fine_nmi": 0.6455593480559402,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9407516415163886,
+            "coarse_nmi": 0.9024477451551766,
+            "fine_ari": 0.6249443493289798,
+            "fine_nmi": 0.658422875412452,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      },
+      "4": {
+        "recursive_kmeans": {
+          "runtime_s": 0.012276172637939453,
+          "root_info": {
+            "delta": 0.019402122256649612,
+            "perm_q95": 0.0706823552340731,
+            "score": -0.051280232977423484,
+            "mass_min": 0.47,
+            "mass_max": 0.53
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.08551502227783203,
+          "root_info": {
+            "delta": 0.8379564885725017,
+            "perm_q95": 0.06805249093788274,
+            "score": 0.7699039976346189,
+            "mass_min": 0.482554567352835,
+            "mass_max": 0.517445432647165
+          },
+          "child_info": {
+            "0": {
+              "n_train": 598,
+              "n_val_select": 96,
+              "accepted": true,
+              "score": 0.3138660481813541,
+              "delta": 0.351835549120866,
+              "mass_min": 0.48770475498783616
+            },
+            "1": {
+              "n_train": 602,
+              "n_val_select": 104,
+              "accepted": true,
+              "score": 0.3882633976829467,
+              "delta": 0.4424015255139815,
+              "mass_min": 0.47070730429520286
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9602000804038779,
+            "coarse_nmi": 0.9291252238549083,
+            "fine_ari": 0.8708685161617349,
+            "fine_nmi": 0.8523171223418472,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.9407515670838522,
+            "coarse_nmi": 0.8928024425915387,
+            "fine_ari": 0.8117127619203439,
+            "fine_nmi": 0.7877181509788255,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.0608580112457275,
+          "root_info": {
+            "delta": 0.8343259806103376,
+            "perm_q95": 0.06718314762896561,
+            "score": 0.767142832981372,
+            "mass_min": 0.4611478279503595,
+            "mass_max": 0.5388521720496406,
+            "init_idx": 4
+          },
+          "child_info": {
+            "0": {
+              "n_train": 637,
+              "n_val_select": 108,
+              "accepted": true,
+              "score": 0.3922344472736244,
+              "delta": 0.44995779091111343,
+              "mass_min": 0.37210735109310095
+            },
+            "1": {
+              "n_train": 563,
+              "n_val_select": 92,
+              "accepted": true,
+              "score": 0.324691129140666,
+              "delta": 0.37398111872326023,
+              "mass_min": 0.3982597318563503
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.9020088130200377,
+            "coarse_nmi": 0.855769356199854,
+            "fine_ari": 0.641223773831116,
+            "fine_nmi": 0.6761089349677833,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.8552642943174484,
+            "coarse_nmi": 0.8054183956310411,
+            "fine_ari": 0.6058354606927655,
+            "fine_nmi": 0.652680109028672,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "recursive_kmeans": {
+          "runtime_s": 0.010961055755615234,
+          "root_info": {
+            "delta": 0.029829256927592418,
+            "perm_q95": 0.03470303370927836,
+            "score": -0.0048737767816859415,
+            "mass_min": 0.5,
+            "mass_max": 0.5
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.016571998596191406,
+          "root_info": {
+            "delta": 0.0300120429001014,
+            "perm_q95": 0.03436529564413515,
+            "score": -0.004353252744033753,
+            "mass_min": 0.4982669101782116,
+            "mass_max": 0.5017330898217882
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.053555011749268,
+          "root_info": {
+            "delta": 0.17337751210795904,
+            "perm_q95": 0.030474652051197364,
+            "score": 0.14290286005676167,
+            "mass_min": 0.2056258660065932,
+            "mass_max": 0.7943741339934067,
+            "init_idx": 4
+          },
+          "child_info": {
+            "0": {
+              "n_train": 234,
+              "n_val_select": 40,
+              "accepted": true,
+              "score": 0.10504736319240654,
+              "delta": 0.26945165938535,
+              "mass_min": 0.45728905600094516
+            },
+            "1": {
+              "n_train": 966,
+              "n_val_select": 160,
+              "accepted": true,
+              "score": 0.199696453982474,
+              "delta": 0.24336948884267517,
+              "mass_min": 0.25092045779241323
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.08695529413662847,
+            "coarse_nmi": 0.12221618197661721,
+            "fine_ari": 0.18008738615732023,
+            "fine_nmi": 0.3549427492832548,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 0.08845768868579393,
+            "coarse_nmi": 0.11886653730969521,
+            "fine_ari": 0.24685004339085825,
+            "fine_nmi": 0.390607244553231,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      },
+      "medium": {
+        "recursive_kmeans": {
+          "runtime_s": 0.011259794235229492,
+          "root_info": {
+            "delta": 0.023227632058805625,
+            "perm_q95": 0.03486633175433571,
+            "score": -0.011638699695530087,
+            "mass_min": 0.5,
+            "mass_max": 0.5
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.018459081649780273,
+          "root_info": {
+            "delta": 0.022485964739257014,
+            "perm_q95": 0.03467445184710085,
+            "score": -0.012188487107843836,
+            "mass_min": 0.4913854562604808,
+            "mass_max": 0.5086145437395192
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.126098871231079,
+          "root_info": {
+            "delta": 0.2988516164737698,
+            "perm_q95": 0.035487203051259936,
+            "score": 0.2633644134225098,
+            "mass_min": 0.4768281321193411,
+            "mass_max": 0.523171867880659,
+            "init_idx": 2
+          },
+          "child_info": {
+            "0": {
+              "n_train": 633,
+              "n_val_select": 104,
+              "accepted": true,
+              "score": 0.04439111748452174,
+              "delta": 0.10175700791608122,
+              "mass_min": 0.1171508420152013
+            },
+            "1": {
+              "n_train": 567,
+              "n_val_select": 96,
+              "accepted": true,
+              "score": 0.1863751598547444,
+              "delta": 0.24831864212178711,
+              "mass_min": 0.3175244584509091
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.005072358373936441,
+            "coarse_nmi": 0.0073703981502688315,
+            "fine_ari": 0.08337500402529771,
+            "fine_nmi": 0.17187904203983448,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": -0.0018854260697968197,
+            "coarse_nmi": 0.000451027303509177,
+            "fine_ari": 0.09809312849805503,
+            "fine_nmi": 0.16888789694640546,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      },
+      "hard": {
+        "recursive_kmeans": {
+          "runtime_s": 0.011672019958496094,
+          "root_info": {
+            "delta": 0.022808340210471734,
+            "perm_q95": 0.03807600544336064,
+            "score": -0.01526766523288891,
+            "mass_min": 0.5,
+            "mass_max": 0.5
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.01902914047241211,
+          "root_info": {
+            "delta": 0.02087500215249083,
+            "perm_q95": 0.03275696057007646,
+            "score": -0.01188195841758563,
+            "mass_min": 0.49986389368228046,
+            "mass_max": 0.5001361063177193
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.087257146835327,
+          "root_info": {
+            "delta": 0.3178009618060429,
+            "perm_q95": 0.03480577193547121,
+            "score": 0.2829951898705717,
+            "mass_min": 0.48787196876480615,
+            "mass_max": 0.5121280312351939,
+            "init_idx": 2
+          },
+          "child_info": {
+            "0": {
+              "n_train": 621,
+              "n_val_select": 103,
+              "accepted": true,
+              "score": 0.07191884957648664,
+              "delta": 0.13793002658485154,
+              "mass_min": 0.21076700622616895
+            },
+            "1": {
+              "n_train": 579,
+              "n_val_select": 97,
+              "accepted": true,
+              "score": 0.1523362943494856,
+              "delta": 0.23128265861279473,
+              "mass_min": 0.21382180269587583
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": 0.011959299997121283,
+            "coarse_nmi": 0.012308183443074926,
+            "fine_ari": 0.11353804672121699,
+            "fine_nmi": 0.19186651157810683,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": -0.0025123109265550434,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.10192543982289899,
+            "fine_nmi": 0.1724584935438215,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      }
+    },
+    "symmetric": {
+      "0": {
+        "recursive_kmeans": {
+          "runtime_s": 0.013553142547607422,
+          "root_info": {
+            "delta": 0.07161153682348598,
+            "perm_q95": 0.12376476017015685,
+            "score": -0.05215322334667087,
+            "mass_min": 0.485,
+            "mass_max": 0.515
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.07668709754943848,
+          "root_info": {
+            "delta": 1.0190269434060468,
+            "perm_q95": 0.12353203400711928,
+            "score": 0.8954949093989275,
+            "mass_min": 0.49503573451279265,
+            "mass_max": 0.5049642654872073
+          },
+          "child_info": {
+            "0": {
+              "n_train": 602,
+              "n_val_select": 101,
+              "accepted": true,
+              "score": 0.826976230512703,
+              "delta": 0.9243176802529405,
+              "mass_min": 0.4752119672417507
+            },
+            "1": {
+              "n_train": 598,
+              "n_val_select": 99,
+              "accepted": true,
+              "score": 0.7683297627033223,
+              "delta": 0.8820461519413065,
+              "mass_min": 0.4943039032669301
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": -0.004949492449751288,
+            "coarse_nmi": 7.214577140847848e-05,
+            "fine_ari": 0.9468089230587164,
+            "fine_nmi": 0.9292366858183452,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": -0.002512562814070352,
+            "coarse_nmi": 1.2813706015259669e-15,
+            "fine_ari": 0.9601685195500961,
+            "fine_nmi": 0.9394224539472088,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.106603145599365,
+          "root_info": {
+            "delta": 1.0147919937519756,
+            "perm_q95": 0.12256251200068212,
+            "score": 0.8922294817512935,
+            "mass_min": 0.4866950986100446,
+            "mass_max": 0.5133049013899553,
+            "init_idx": 3
+          },
+          "child_info": {
+            "0": {
+              "n_train": 592,
+              "n_val_select": 97,
+              "accepted": true,
+              "score": 0.9081775702884887,
+              "delta": 1.0515963735665141,
+              "mass_min": 0.47954425086686564
+            },
+            "1": {
+              "n_train": 608,
+              "n_val_select": 103,
+              "accepted": true,
+              "score": 0.6874248346603399,
+              "delta": 0.7589942565088847,
+              "mass_min": 0.4863227462537764
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": -0.004949492449751288,
+            "coarse_nmi": 7.214577140847848e-05,
+            "fine_ari": 0.8566880085412835,
+            "fine_nmi": 0.8160464164947534,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": -0.002486933267437223,
+            "coarse_nmi": 1.8039285718636695e-05,
+            "fine_ari": 0.927504076754835,
+            "fine_nmi": 0.8999247853197799,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      },
+      "1": {
+        "recursive_kmeans": {
+          "runtime_s": 0.014056921005249023,
+          "root_info": {
+            "delta": 0.04004663182616408,
+            "perm_q95": 0.10194250483945408,
+            "score": -0.06189587301329,
+            "mass_min": 0.5,
+            "mass_max": 0.5
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.06977319717407227,
+          "root_info": {
+            "delta": 1.0172739511310178,
+            "perm_q95": 0.09155015084102071,
+            "score": 0.9257238002899971,
+            "mass_min": 0.486271247554165,
+            "mass_max": 0.5137287524458349
+          },
+          "child_info": {
+            "0": {
+              "n_train": 596,
+              "n_val_select": 96,
+              "accepted": true,
+              "score": 0.8780822305788178,
+              "delta": 0.9595662257281208,
+              "mass_min": 0.4982088212586806
+            },
+            "1": {
+              "n_train": 604,
+              "n_val_select": 104,
+              "accepted": true,
+              "score": 0.7558012401935348,
+              "delta": 0.8450440656402538,
+              "mass_min": 0.4809029868562988
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": -0.005050505050505051,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.9599347572646479,
+            "fine_nmi": 0.9468838252074456,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": -0.002412059695462388,
+            "coarse_nmi": 7.214577140879879e-05,
+            "fine_ari": 0.9735029991149738,
+            "fine_nmi": 0.962111471359596,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.097298860549927,
+          "root_info": {
+            "delta": 1.0011251062383333,
+            "perm_q95": 0.09067645507679928,
+            "score": 0.910448651161534,
+            "mass_min": 0.47643056243416965,
+            "mass_max": 0.5235694375658304,
+            "init_idx": 0
+          },
+          "child_info": {
+            "0": {
+              "n_train": 571,
+              "n_val_select": 95,
+              "accepted": true,
+              "score": 0.8515414342788947,
+              "delta": 0.9392788035728987,
+              "mass_min": 0.4929053675048073
+            },
+            "1": {
+              "n_train": 629,
+              "n_val_select": 105,
+              "accepted": true,
+              "score": 0.7842546667608498,
+              "delta": 0.8773718029258948,
+              "mass_min": 0.4323007544512094
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": -0.005032231737200738,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.8405862265340436,
+            "fine_nmi": 0.8302413543156333,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": -0.002410044801406228,
+            "coarse_nmi": 7.222438861839918e-05,
+            "fine_ari": 0.9264494985703158,
+            "fine_nmi": 0.9154393937885809,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      },
+      "2": {
+        "recursive_kmeans": {
+          "runtime_s": 0.014374971389770508,
+          "root_info": {
+            "delta": 0.0667480672966363,
+            "perm_q95": 0.11687925627613194,
+            "score": -0.050131188979495644,
+            "mass_min": 0.45,
+            "mass_max": 0.55
+          },
+          "child_info": {},
+          "val_evaluate": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          },
+          "test": {
+            "coarse_ari": 0.0,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.0,
+            "fine_nmi": 0.0,
+            "leaf_count": 1,
+            "root_accepted": false,
+            "children_accepted": {}
+          }
+        },
+        "recursive_gmm": {
+          "runtime_s": 0.07852816581726074,
+          "root_info": {
+            "delta": 1.1534990756286176,
+            "perm_q95": 0.11788326122853435,
+            "score": 1.0356158144000833,
+            "mass_min": 0.4993178921995733,
+            "mass_max": 0.5006821078004267
+          },
+          "child_info": {
+            "0": {
+              "n_train": 596,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.8365842046939467,
+              "delta": 0.9390265954365677,
+              "mass_min": 0.4873829055012064
+            },
+            "1": {
+              "n_train": 604,
+              "n_val_select": 100,
+              "accepted": true,
+              "score": 0.9371286825689501,
+              "delta": 1.039126045831122,
+              "mass_min": 0.49128076374316343
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": -0.004648484848484849,
+            "coarse_nmi": 0.0002885582471880403,
+            "fine_ari": 0.9468162297986066,
+            "fine_nmi": 0.9292338102995946,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": -0.0024874370296836036,
+            "coarse_nmi": 1.803437663002297e-05,
+            "fine_ari": 0.9473046794410297,
+            "fine_nmi": 0.9218254026788026,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "recursive_soft_gate": {
+          "runtime_s": 4.117609977722168,
+          "root_info": {
+            "delta": 1.1463111893844724,
+            "perm_q95": 0.11206977496425673,
+            "score": 1.0342414144202157,
+            "mass_min": 0.49984956006227216,
+            "mass_max": 0.5001504399377279,
+            "init_idx": 2
+          },
+          "child_info": {
+            "0": {
+              "n_train": 608,
+              "n_val_select": 99,
+              "accepted": true,
+              "score": 0.7843230846974542,
+              "delta": 0.8828879761704727,
+              "mass_min": 0.47645324062556416
+            },
+            "1": {
+              "n_train": 592,
+              "n_val_select": 101,
+              "accepted": true,
+              "score": 0.9996581194476014,
+              "delta": 1.090127365383513,
+              "mass_min": 0.49043944873947304
+            }
+          },
+          "val_evaluate": {
+            "coarse_ari": -0.005048474649546162,
+            "coarse_nmi": 0.0,
+            "fine_ari": 0.9203029563332465,
+            "fine_nmi": 0.8987910495654032,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": -0.0024113041092421014,
+            "coarse_nmi": 7.217523605442489e-05,
+            "fine_ari": 0.9473118108530444,
+            "fine_nmi": 0.9301913394868457,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        },
+        "oracle_true_hierarchy": {
+          "val_evaluate": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          },
+          "test": {
+            "coarse_ari": 1.0,
+            "coarse_nmi": 1.0,
+            "fine_ari": 1.0,
+            "fine_nmi": 1.0,
+            "leaf_count": 4,
+            "root_accepted": true,
+            "children_accepted": {
+              "0": true,
+              "1": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

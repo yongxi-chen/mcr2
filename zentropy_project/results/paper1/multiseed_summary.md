@@ -1,0 +1,71 @@
+# Paper 1 multi-seed results (10 seeds, test ACC mean±std)
+
+A = true generating groups (oracle diagnostic); B = GMM fitted on training windows only (raw observations).
+
+| Config | Method | A mean±std | B mean±std |
+|---|---|---:|---:|
+| prob_new | stats | 1.000±0.000 | 1.000±0.000 |
+| prob_new | cov_full | 0.960±0.025 | 0.960±0.025 |
+| prob_new | whole_rate | 0.610±0.036 | 0.610±0.036 |
+| prob_new | prob | 1.000±0.000 | 1.000±0.000 |
+| prob_new | entropy | 0.508±0.057 | 0.508±0.058 |
+| prob_new | leaf_rates | 0.881±0.038 | 0.879±0.051 |
+| prob_new | prob_plus_rates | 1.000±0.000 | 1.000±0.000 |
+| prob_new | prob_weighted_entropy | 1.000±0.000 | 1.000±0.000 |
+| prob_new | prob_weighted_entropy_Z | 1.000±0.000 | 1.000±0.000 |
+| prob_new | prob_group_cov | 0.997±0.004 | 0.998±0.004 |
+| prob_new | zentropy_scalar | 0.486±0.042 | 0.492±0.038 |
+| prob_new | zentropy_vector | 1.000±0.000 | 1.000±0.000 |
+| prob_new | zentropy_decomposed | 1.000±0.000 | 1.000±0.000 |
+| corr_rho0.6 | stats | 0.476±0.062 | 0.476±0.062 |
+| corr_rho0.6 | cov_full | 0.508±0.053 | 0.508±0.053 |
+| corr_rho0.6 | whole_rate | 0.505±0.060 | 0.505±0.060 |
+| corr_rho0.6 | prob | 0.493±0.048 | 0.493±0.059 |
+| corr_rho0.6 | entropy | 0.528±0.056 | 0.542±0.040 |
+| corr_rho0.6 | leaf_rates | 0.583±0.052 | 0.594±0.041 |
+| corr_rho0.6 | prob_plus_rates | 0.587±0.060 | 0.607±0.053 |
+| corr_rho0.6 | prob_weighted_entropy | 0.589±0.054 | 0.610±0.049 |
+| corr_rho0.6 | prob_weighted_entropy_Z | 0.591±0.055 | 0.610±0.051 |
+| corr_rho0.6 | prob_group_cov | 0.948±0.031 | 0.945±0.020 |
+| corr_rho0.6 | zentropy_scalar | 0.542±0.040 | 0.542±0.046 |
+| corr_rho0.6 | zentropy_vector | 0.547±0.035 | 0.543±0.043 |
+| corr_rho0.6 | zentropy_decomposed | 0.545±0.031 | 0.541±0.038 |
+| corr_sign_rho0.6 | stats | 0.482±0.036 | 0.482±0.036 |
+| corr_sign_rho0.6 | cov_full | 0.542±0.038 | 0.542±0.038 |
+| corr_sign_rho0.6 | whole_rate | 0.507±0.053 | 0.507±0.053 |
+| corr_sign_rho0.6 | prob | 0.493±0.048 | 0.717±0.026 |
+| corr_sign_rho0.6 | entropy | 0.528±0.056 | 0.512±0.043 |
+| corr_sign_rho0.6 | leaf_rates | 0.741±0.047 | 0.642±0.046 |
+| corr_sign_rho0.6 | prob_plus_rates | 0.722±0.045 | 0.738±0.030 |
+| corr_sign_rho0.6 | prob_weighted_entropy | 0.734±0.044 | 0.744±0.045 |
+| corr_sign_rho0.6 | prob_weighted_entropy_Z | 0.727±0.050 | 0.742±0.038 |
+| corr_sign_rho0.6 | prob_group_cov | 0.993±0.009 | 0.990±0.005 |
+| corr_sign_rho0.6 | zentropy_scalar | 0.610±0.026 | 0.594±0.036 |
+| corr_sign_rho0.6 | zentropy_vector | 0.623±0.042 | 0.685±0.031 |
+| corr_sign_rho0.6 | zentropy_decomposed | 0.622±0.049 | 0.687±0.033 |
+| prob_corner | stats | 0.497±0.044 | 0.497±0.044 |
+| prob_corner | cov_full | 1.000±0.000 | 1.000±0.000 |
+| prob_corner | whole_rate | 0.498±0.066 | 0.498±0.066 |
+| prob_corner | prob | 1.000±0.000 | 1.000±0.000 |
+| prob_corner | entropy | 0.506±0.050 | 0.502±0.038 |
+| prob_corner | leaf_rates | 0.944±0.021 | 0.930±0.025 |
+| prob_corner | prob_plus_rates | 1.000±0.000 | 1.000±0.000 |
+| prob_corner | prob_weighted_entropy | 1.000±0.000 | 1.000±0.000 |
+| prob_corner | prob_weighted_entropy_Z | 1.000±0.000 | 1.000±0.000 |
+| prob_corner | prob_group_cov | 1.000±0.000 | 1.000±0.000 |
+| prob_corner | zentropy_scalar | 0.495±0.061 | 0.502±0.059 |
+| prob_corner | zentropy_vector | 1.000±0.000 | 1.000±0.000 |
+| prob_corner | zentropy_decomposed | 1.000±0.000 | 1.000±0.000 |
+| null | stats | 0.504±0.062 | 0.504±0.062 |
+| null | cov_full | 0.507±0.065 | 0.507±0.065 |
+| null | whole_rate | 0.503±0.060 | 0.503±0.060 |
+| null | prob | 0.493±0.048 | 0.499±0.037 |
+| null | entropy | 0.528±0.056 | 0.527±0.042 |
+| null | leaf_rates | 0.518±0.031 | 0.514±0.030 |
+| null | prob_plus_rates | 0.510±0.044 | 0.493±0.039 |
+| null | prob_weighted_entropy | 0.517±0.049 | 0.523±0.040 |
+| null | prob_weighted_entropy_Z | 0.524±0.050 | 0.521±0.039 |
+| null | prob_group_cov | 0.491±0.059 | 0.509±0.055 |
+| null | zentropy_scalar | 0.484±0.050 | 0.491±0.051 |
+| null | zentropy_vector | 0.497±0.033 | 0.503±0.030 |
+| null | zentropy_decomposed | 0.502±0.034 | 0.498±0.034 |

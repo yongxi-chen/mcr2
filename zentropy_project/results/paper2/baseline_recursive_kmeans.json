@@ -1,0 +1,57 @@
+{
+  "dataset": "hier_4cluster_8d.npz",
+  "n_samples": 2000,
+  "dim": 8,
+  "model": "recursive_kmeans(depth=2, seed=0)",
+  "coarse_metrics": {
+    "ari": 1.0,
+    "nmi": 1.0,
+    "acc": 1.0
+  },
+  "fine_metrics": {
+    "ari": 0.9073297947081519,
+    "nmi": 0.889193368558077,
+    "acc": 0.964
+  },
+  "split_gain_root": {
+    "parent_rate": 4.734124091665662,
+    "child_rates": {
+      "0": 4.806379482842464,
+      "1": 4.618721641102215
+    },
+    "child_weighted_rate": 4.712550561972339,
+    "delta": 0.021573529693323046,
+    "child_sizes": {
+      "0": 1000,
+      "1": 1000
+    }
+  },
+  "split_gain_children": {
+    "root0": {
+      "parent_rate": 4.806379482842464,
+      "child_rates": {
+        "0": 4.8115265476480875,
+        "1": 4.192582383472666
+      },
+      "child_weighted_rate": 4.50700601887378,
+      "delta": 0.29937346396868403,
+      "child_sizes": {
+        "0": 508,
+        "1": 492
+      }
+    },
+    "root1": {
+      "parent_rate": 4.618721641102215,
+      "child_rates": {
+        "2": 4.143706413105026,
+        "3": 4.783433129770725
+      },
+      "child_weighted_rate": 4.4558930508378864,
+      "delta": 0.16282859026432828,
+      "child_sizes": {
+        "2": 512,
+        "3": 488
+      }
+    }
+  }
+}

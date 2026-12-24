@@ -1,0 +1,21 @@
+{
+  "zero_data_rate": 0.0,
+  "scale_1_rate": 8.629039086483775,
+  "scale_2_rate": 13.793739104954504,
+  "soft_weights_rate": 8.46599472085379,
+  "subset_rate": 8.46599472085379,
+  "zero_weight_abs_diff": 0.0,
+  "orthogonal_rate": 8.629039086483774,
+  "orthogonal_abs_diff": 1.7763568394002505e-15,
+  "eps_0_5_rate": 13.793739104954504,
+  "eps_2_0_rate": 4.306714374281972,
+  "epsilon_monotone": true,
+  "permutation_rate": 8.608709975727344,
+  "permutation_abs_diff": 0.0,
+  "integer_weight_rate": 8.688634884013883,
+  "replicated_rate": 8.688634884013883,
+  "replication_abs_diff": 0.0,
+  "single_group_delta": 0.0,
+  "single_group_abs_diff": 0.0,
+  "passed": true
+}

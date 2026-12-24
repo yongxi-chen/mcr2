@@ -1,0 +1,20 @@
+{
+  "preprocessing": "StandardScaler fit on the training split only",
+  "classifier": "LogisticRegression(max_iter=2000, random_state=0)",
+  "regularization_selection": "C=1 for all low-dimensional features; C selected from {0.001,0.01,0.1,1,10} on the validation split for prob_group_cov (F6, 148 dims)",
+  "feature_dimensions": {
+    "stats": 16,
+    "cov_full": 36,
+    "whole_rate": 1,
+    "prob": 4,
+    "entropy": 1,
+    "leaf_rates": 4,
+    "prob_plus_rates": 8,
+    "prob_weighted_entropy": 9,
+    "prob_weighted_entropy_Z": 10,
+    "prob_group_cov": 148,
+    "zentropy_scalar": 1,
+    "zentropy_vector": 6,
+    "zentropy_decomposed": 5
+  }
+}

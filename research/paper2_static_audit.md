@@ -252,3 +252,21 @@ GMM 基线测试 ARI 0.9584±0.0128；hybrid β∈{0, 0.1, 1.0} 测试 ARI/NMI/v
 - **`make_hier_split.py` / `make_subspace_data.py`**：生成-/落盘已存 npz 数据的脚本（seed 0/100），无独立方法学问题；两个 npz 族ical 的生成路径在此闭合（在线生成 vs 落盘文件两条路径参数一致：shared 噪声 {0.1,0.3,0.5}、symmetric 噪声 {0.1,0.3,0.5}）。
 
 **仍缺论文二结果文件清单**（代码已齐、数值未交）：`multiseed_symmetric_subspace`、`identifiable_subspace_partitions`、`candidate_partitions`、`node_diagnostics`、`oracle_gain_table`、`recursive_tree_learning`、`baseline_train_test`、`difficulty_baselines`，以及此前已列的 `root_soft_learning_20seeds`、`gate_diagnostics` 两份 JSON；另缺 `shared/coding_rate.py` 独立文件、依赖锁定（Q4）、参数选择记录（Q5）。冻结结论表（基线 §6）不变：对称族仍为理论负对照，补齐上述数值前不得升级表述。
+
+---
+
+## 13. 第五批材料审计：全部结果数值到齐（2026-12-24，`results.zip` + `shared.zip`）
+
+本批补齐此前列出的全部缺失结果 JSON/MD，并闭合 `shared/coding_rate.py`（与 PDF 逐字文本一致；8 项 sanity check 全过，`coding_rate_checks.json`）。重复项（generate_data/metrics/manifest/三组已有结果/旧审计包/嵌套 bundle）逐字节一致。已落位 `zentropy_project/results/paper2/`。以下数值均已 JSON 复算；所有已看种子自此为探索性证据。仍缺依赖锁定（Q4）与参数选择记录（Q5）。
+
+- **`multiseed_symmetric_subspace`（20 种子，候选层负对照）已验**：correct−cross1 配对差 @noise0.1 = +0.00031，t₁₉ CI [−0.00045, +0.00107]（胜 12/20）；@0.3 = +0.00148，CI [−0.00237, +0.00532]（11/20）；@0.5 = +0.00185，CI [−0.00321, +0.00691]（11/20）；correct−cross2 同样含 0。存储 CI 为 z 口径（比 t 窄约 5%），结论不变。ΔR 水平与总体解析值吻合（@0.1 均值 1.0919 vs 解析 1.0952）。**对称族候选层并列由"仅理论"升级为"理论 + 20 种子empirical"**（仍非学习层证据，学习层见下条树实验）。
+- **`identifiable_subspace_partitions`（10 种子）已验**：correct−cross1 @noise0.1/ε=1 为 0.3913±0.0062（>60 个标准误），全部 noise×ε 组合正确配对均大幅领先，与总体差 0.3948 一致。候选层可识别性（正对照）数值闭合。
+- **`candidate_partitions`（单数据集 seed100）**：crossed 略高于 correct（差 −0.003..−0.030，9 个组合全为负），是等值附近的有限样本噪声，与并列结论一致，单种子量级不得过度解读。
+- **`node_diagnostics` / `oracle_gain_table`（easy_v1，均值几何族）已验**：望远镜恒等式差 4.44e-16。未中心化速率下子节点速率可高于父节点（A=4.8064 > root=4.7341），根 ΔR 仅 0.0216（ε=1）。**全部真节点的 Δ−H < 0**（root −0.672，A −0.394，B −0.529）——ΔR−H>0 在真划分上从不成立，该停止规则被数值证伪（与 §基线纪律一致，今后不得再提）。加权限威增益 @ε=1：root 0.0216，A 0.1497，B 0.0818。
+- **`recursive_tree_learning`（完整树，5/3 种子 + difficulty 各 1）已验，含 `root_info` 原文**：
+  - Identifiable：recursive_gmm 粗 ARI 0.9584±0.0128、细 ARI 0.8430±0.0384（5/5 种子 4 叶）；soft gate 粗 0.9178 尚可但细仅 0.6138；recursive_kmeans 基本失败（4/5 种子根被拒或 ARI≈0）。与根实验一致：soft gate 的短板在子节点（其 oracle-parent 细 ARI 前置结果 0.6516 vs GMM 0.8611）。
+  - **Difficulty（easy/medium/hard，均值几何族）：recursive_gmm 与 recursive_kmeans 的根划分被置换接受规则全部拒绝**（根 Δ≈0.021–0.030 < perm_q95≈0.033–0.038，score −0.004..−0.015，leaf_count=1，ARI=0），而同一 splitter 去掉接受规则后 RecursiveKMeans 粗 ARI 可达 1.000/0.970/0.893（`difficulty_baselines`，注意划分口径不同：60/20/20 seed0）。即失败点在 ΔR 置换接受准则，不在 splitter：真根 ΔR 与置换噪声同量级（val_select 仅 200 点）。soft gate 则通过直接最大化 ΔR 使接受分数大幅为正（val Δ 0.17–0.32），但**粗 ARI≈0.000/−0.002/−0.003，细 ARI 仅 0.247/0.098/0.102**——在该族上 ΔR 最优划分与真值无关的树层面目标偏好失败，这是 direct-Q 根诊断的树级复现。边界结论：ΔR 置换接受 + ΔR 直接优化只对子空间几何（ΔR 信号 ≫ 置换噪声）成立，对均值几何族失效；论文须把接受准则的适用域写清楚，不得宣称通用停止/接受规则。
+  - Symmetric：recursive_gmm 细 ARI 0.9603±0.0131 但粗 ARI vs 语义配对 −0.0025（ARI≈0 即与语义二分统计独立，实际选了另一合法配对），soft gate 同型（细 0.9338，粗 −0.0024）。**非可识别性在学习层得到行为确认**：细粒度可恢复、粗配对不可恢复。
+- **`root_soft_learning_20seeds` 复算**：配对差存储值成立；t₁₉ CI [−0.0395, −0.0087]（存储 z CI [−0.0386, −0.0097]），soft_gate_selected 仍显著劣于 GMM-raw 0.024，胜 4/20。结论不变。
+- **`gate_diagnostics`** 数值与此前 PDF 摘要一致（linear_raw 0.1082 → quadratic 0.8989 → mlp_product 0.9159 → gmm 0.9584；score–ARI 在各 gate 内 Spearman≈0，仅 pooled 为 0.705——池化相关主要由 gate 类型差异驱动，行文不得把 pooled 相关当作"分数可用于同族选 init"的证据）。
+- **`baseline_train_test`（easy_v1 单划分 seed0）**：flat KMeans(K=4) 细 ARI 0.9409、RecursiveKMeans 粗 1.0000/细 0.9409、Ward（质心指派近似）0.9474。单划分探索性数值；与 difficulty 上的接受失败对照，说明该族上强基线本身无困难，困难专属于 ΔR 准则。

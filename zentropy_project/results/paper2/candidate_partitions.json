@@ -1,0 +1,208 @@
+{
+  "config": {
+    "noises": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "epsilons": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "random_reps": 20,
+    "random_seed": 0,
+    "normalization": "none (raw features; equal marginal variance by construction)"
+  },
+  "results": {
+    "0.1": {
+      "dataset": "hier_subspace_8d_noise0.1.npz",
+      "n_samples": 2000,
+      "by_eps": {
+        "0.5": {
+          "correct": {
+            "delta": 2.659875462229847,
+            "parent_rate": 8.911014079609926,
+            "child_weighted_rate": 6.251138617380079
+          },
+          "crossed": {
+            "delta": 2.6704450912292543,
+            "parent_rate": 8.911014079609926,
+            "child_weighted_rate": 6.240568988380671
+          },
+          "random": {
+            "delta_mean": 0.012634129484159828,
+            "delta_std": 0.004516254293968716,
+            "delta_min": 0.006177194213902837,
+            "delta_max": 0.021586981499650548
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        },
+        "1.0": {
+          "correct": {
+            "delta": 1.0904267258744613,
+            "parent_rate": 4.487831947888531,
+            "child_weighted_rate": 3.39740522201407
+          },
+          "crossed": {
+            "delta": 1.0932433904233188,
+            "parent_rate": 4.487831947888531,
+            "child_weighted_rate": 3.3945885574652124
+          },
+          "random": {
+            "delta_mean": 0.007175090070992906,
+            "delta_std": 0.002536947137537778,
+            "delta_min": 0.003524661836906695,
+            "delta_max": 0.01211308437096914
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        },
+        "2.0": {
+          "correct": {
+            "delta": 0.22811375567853043,
+            "parent_rate": 1.6699385214539328,
+            "child_weighted_rate": 1.4418247657754024
+          },
+          "crossed": {
+            "delta": 0.2286088397760333,
+            "parent_rate": 1.6699385214539328,
+            "child_weighted_rate": 1.4413296816778995
+          },
+          "random": {
+            "delta_mean": 0.0018274228889078147,
+            "delta_std": 0.000637461413214035,
+            "delta_min": 0.0009043142647249258,
+            "delta_max": 0.0030305376634049974
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        }
+      }
+    },
+    "0.3": {
+      "dataset": "hier_subspace_8d_noise0.3.npz",
+      "n_samples": 2000,
+      "by_eps": {
+        "0.5": {
+          "correct": {
+            "delta": 1.1996714956089907,
+            "parent_rate": 9.887826110444673,
+            "child_weighted_rate": 8.688154614835682
+          },
+          "crossed": {
+            "delta": 1.2291478414416588,
+            "parent_rate": 9.887826110444673,
+            "child_weighted_rate": 8.658678269003014
+          },
+          "random": {
+            "delta_mean": 0.011297242041605492,
+            "delta_std": 0.0034489678258129183,
+            "delta_min": 0.006211263327001504,
+            "delta_max": 0.01902239176264864
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        },
+        "1.0": {
+          "correct": {
+            "delta": 0.6773776283176103,
+            "parent_rate": 5.246882159044891,
+            "child_weighted_rate": 4.569504530727281
+          },
+          "crossed": {
+            "delta": 0.6919956920057055,
+            "parent_rate": 5.246882159044891,
+            "child_weighted_rate": 4.554886467039186
+          },
+          "random": {
+            "delta_mean": 0.007168480651532416,
+            "delta_std": 0.0021680867127002582,
+            "delta_min": 0.003972536934745641,
+            "delta_max": 0.012046669653892117
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        },
+        "2.0": {
+          "correct": {
+            "delta": 0.18435514512992568,
+            "parent_rate": 2.071953260853615,
+            "child_weighted_rate": 1.8875981157236892
+          },
+          "crossed": {
+            "delta": 0.18798449097797043,
+            "parent_rate": 2.071953260853615,
+            "child_weighted_rate": 1.8839687698756444
+          },
+          "random": {
+            "delta_mean": 0.002185992315937568,
+            "delta_std": 0.0006519391272424753,
+            "delta_min": 0.0012270142783261662,
+            "delta_max": 0.003662189510049707
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        }
+      }
+    },
+    "0.5": {
+      "dataset": "hier_subspace_8d_noise0.5.npz",
+      "n_samples": 2000,
+      "by_eps": {
+        "0.5": {
+          "correct": {
+            "delta": 0.49460598730064653,
+            "parent_rate": 11.323274988113157,
+            "child_weighted_rate": 10.82866900081251
+          },
+          "crossed": {
+            "delta": 0.5240738423221405,
+            "parent_rate": 11.323274988113157,
+            "child_weighted_rate": 10.799201145791017
+          },
+          "random": {
+            "delta_mean": 0.010073869369915833,
+            "delta_std": 0.0021829852989624352,
+            "delta_min": 0.006523054266143191,
+            "delta_max": 0.014520315680650597
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        },
+        "1.0": {
+          "correct": {
+            "delta": 0.34441354930435697,
+            "parent_rate": 6.430525030547567,
+            "child_weighted_rate": 6.08611148124321
+          },
+          "crossed": {
+            "delta": 0.3642855919991348,
+            "parent_rate": 6.430525030547567,
+            "child_weighted_rate": 6.066239438548433
+          },
+          "random": {
+            "delta_mean": 0.007258731327522217,
+            "delta_std": 0.0015636837148621074,
+            "delta_min": 0.004699109921057598,
+            "delta_max": 0.010475779570914057
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        },
+        "2.0": {
+          "correct": {
+            "delta": 0.12757069162904378,
+            "parent_rate": 2.7692791160754266,
+            "child_weighted_rate": 2.641708424446383
+          },
+          "crossed": {
+            "delta": 0.13468727118638446,
+            "parent_rate": 2.7692791160754266,
+            "child_weighted_rate": 2.634591844889042
+          },
+          "random": {
+            "delta_mean": 0.0028248801663989685,
+            "delta_std": 0.0006022330087244635,
+            "delta_min": 0.0018272988600118723,
+            "delta_max": 0.004088825598794976
+          },
+          "branch_entropy_balanced": 0.6931471805599453
+        }
+      }
+    }
+  }
+}

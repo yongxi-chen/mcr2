@@ -1,0 +1,333 @@
+{
+  "dataset": "paper1_windows_prob.npz",
+  "group": "easy_v1",
+  "n_windows": 600,
+  "window_len": 100,
+  "dim": 8,
+  "split_sizes": {
+    "train": 360,
+    "val": 120,
+    "test": 120
+  },
+  "epsilon": 1.0,
+  "task": "prob",
+  "rho": null,
+  "seed": null,
+  "classifier_config": {
+    "preprocessing": "StandardScaler fit on the training split only",
+    "classifier": "LogisticRegression(max_iter=2000, random_state=0)",
+    "regularization_selection": "C=1 for all low-dimensional features; C selected from {0.001,0.01,0.1,1,10} on the validation split for prob_group_cov (F6, 148 dims)",
+    "feature_dimensions": {
+      "stats": 16,
+      "cov_full": 36,
+      "whole_rate": 1,
+      "prob": 4,
+      "entropy": 1,
+      "leaf_rates": 4,
+      "prob_plus_rates": 8,
+      "prob_weighted_entropy": 9,
+      "prob_weighted_entropy_Z": 10,
+      "prob_group_cov": 148,
+      "zentropy_scalar": 1,
+      "zentropy_vector": 6,
+      "zentropy_decomposed": 5
+    }
+  },
+  "versions": {
+    "A_true_components": {
+      "features": {
+        "stats": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "cov_full": {
+          "val": {
+            "accuracy": 0.975,
+            "macro_f1": 0.9749982637683172
+          },
+          "test": {
+            "accuracy": 0.9583333333333334,
+            "macro_f1": 0.9583304396138621
+          }
+        },
+        "whole_rate": {
+          "val": {
+            "accuracy": 0.5666666666666667,
+            "macro_f1": 0.5661846496106786
+          },
+          "test": {
+            "accuracy": 0.5916666666666667,
+            "macro_f1": 0.591411298728372
+          }
+        },
+        "prob": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "entropy": {
+          "val": {
+            "accuracy": 0.575,
+            "macro_f1": 0.5699529196823835
+          },
+          "test": {
+            "accuracy": 0.4166666666666667,
+            "macro_f1": 0.41650458460683526
+          }
+        },
+        "leaf_rates": {
+          "val": {
+            "accuracy": 0.8916666666666667,
+            "macro_f1": 0.8914782608695653
+          },
+          "test": {
+            "accuracy": 0.9333333333333333,
+            "macro_f1": 0.9333148096693527
+          }
+        },
+        "prob_plus_rates": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "prob_weighted_entropy": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "prob_weighted_entropy_Z": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "prob_group_cov": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "selected_C": 0.001
+        },
+        "zentropy_scalar": {
+          "val": {
+            "accuracy": 0.4666666666666667,
+            "macro_f1": 0.4653299916457811
+          },
+          "test": {
+            "accuracy": 0.5416666666666666,
+            "macro_f1": 0.5416348357524827
+          }
+        },
+        "zentropy_vector": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "zentropy_decomposed": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        }
+      }
+    },
+    "B_gmm": {
+      "gmm_diagnostics": {
+        "n_components": 4,
+        "covariance_type": "full",
+        "seed": 0,
+        "fit_on": "training windows only (flattened raw observations)",
+        "observation_preprocessing": "raw (no observation standardization; see code docstring)",
+        "responsibilities_valid": true,
+        "window_probabilities_sum_to_one": true,
+        "train_group_recovery_vs_true": {
+          "ari": 0.907663262135536,
+          "nmi": 0.8879712268197811,
+          "acc": 0.9640833333333333
+        },
+        "test_group_recovery_vs_true": {
+          "ari": 0.9094938781361347,
+          "nmi": 0.8899847262056205,
+          "acc": 0.9648333333333333
+        },
+        "component_weights": [
+          0.24977353551841658,
+          0.25070327512061347,
+          0.24748835834266425,
+          0.2520348310183056
+        ]
+      },
+      "features": {
+        "stats": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "cov_full": {
+          "val": {
+            "accuracy": 0.975,
+            "macro_f1": 0.9749982637683172
+          },
+          "test": {
+            "accuracy": 0.9583333333333334,
+            "macro_f1": 0.9583304396138621
+          }
+        },
+        "whole_rate": {
+          "val": {
+            "accuracy": 0.5666666666666667,
+            "macro_f1": 0.5661846496106786
+          },
+          "test": {
+            "accuracy": 0.5916666666666667,
+            "macro_f1": 0.591411298728372
+          }
+        },
+        "prob": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "entropy": {
+          "val": {
+            "accuracy": 0.6,
+            "macro_f1": 0.5982142857142857
+          },
+          "test": {
+            "accuracy": 0.45,
+            "macro_f1": 0.44984717977215893
+          }
+        },
+        "leaf_rates": {
+          "val": {
+            "accuracy": 0.8916666666666667,
+            "macro_f1": 0.89129677374399
+          },
+          "test": {
+            "accuracy": 0.9333333333333333,
+            "macro_f1": 0.9333148096693527
+          }
+        },
+        "prob_plus_rates": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "prob_weighted_entropy": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "prob_weighted_entropy_Z": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "prob_group_cov": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "selected_C": 0.001
+        },
+        "zentropy_scalar": {
+          "val": {
+            "accuracy": 0.475,
+            "macro_f1": 0.4732074419901052
+          },
+          "test": {
+            "accuracy": 0.5,
+            "macro_f1": 0.4998610725201445
+          }
+        },
+        "zentropy_vector": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        },
+        "zentropy_decomposed": {
+          "val": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "test": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          }
+        }
+      }
+    }
+  }
+}

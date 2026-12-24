@@ -1,0 +1,1343 @@
+{
+  "config": {
+    "data": "identifiable shared-subspace 6-D, noise=0.1",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "init_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "child_inits": [
+      0,
+      1,
+      2
+    ],
+    "splits": "60% train / 10% val_select / 10% val_evaluate / 20% test",
+    "epsilon": 1.0
+  },
+  "root_methods_summary": {
+    "linear_raw": {
+      "test_ari": {
+        "mean": 0.10822071989788677,
+        "std": 0.017362254926548252
+      },
+      "test_nmi": {
+        "mean": 0.2293010004275638,
+        "std": 0.016740438912809394
+      },
+      "val_select_score": {
+        "mean": 0.16669333840987782,
+        "std": 0.03419438668361571
+      },
+      "val_evaluate_score": {
+        "mean": 0.13614830877116088,
+        "std": 0.07530755364116895
+      },
+      "test_score": {
+        "mean": 0.1922136127856307,
+        "std": 0.02629173333766037
+      },
+      "mass_min": {
+        "mean": 0.16611557258245624,
+        "std": 0.015872025935506996
+      },
+      "mean_entropy": {
+        "mean": 0.04220718484627746,
+        "std": 0.010109130790535083
+      },
+      "co_membership_agreement_oracle": {
+        "mean": 0.553609022556391,
+        "std": 0.008729970358478263
+      },
+      "all_init_test_ari_mean": {
+        "mean": 0.10650892233778615,
+        "std": 0.023678328339879155
+      },
+      "mean_pairwise_ari_between_inits": {
+        "mean": 0.3065157424088585,
+        "std": 0.09436365826435376
+      },
+      "selected_vs_gmm_raw_test_agreement_ari": {
+        "mean": 0.10747901531327739,
+        "std": 0.017220442652449926
+      }
+    },
+    "quadratic_linear": {
+      "test_ari": {
+        "mean": 0.8989176705399939,
+        "std": 0.04546543266860766
+      },
+      "test_nmi": {
+        "mean": 0.8495018052894814,
+        "std": 0.04618908935632978
+      },
+      "val_select_score": {
+        "mean": 0.7156375130749005,
+        "std": 0.039449731953337494
+      },
+      "val_evaluate_score": {
+        "mean": 0.7104660682303918,
+        "std": 0.0644414545390009
+      },
+      "test_score": {
+        "mean": 0.7642978026760623,
+        "std": 0.033802871370031726
+      },
+      "mass_min": {
+        "mean": 0.4780115330245227,
+        "std": 0.022364133747906644
+      },
+      "mean_entropy": {
+        "mean": 0.1463786304509147,
+        "std": 0.013308280813411651
+      },
+      "co_membership_agreement_oracle": {
+        "mean": 0.9494586466165413,
+        "std": 0.022733275742698303
+      },
+      "all_init_test_ari_mean": {
+        "mean": 0.912999296711388,
+        "std": 0.048386814259592854
+      },
+      "mean_pairwise_ari_between_inits": {
+        "mean": 0.9647761850303642,
+        "std": 0.017047322098457617
+      },
+      "selected_vs_gmm_raw_test_agreement_ari": {
+        "mean": 0.9159450869256419,
+        "std": 0.03755793275140866
+      }
+    },
+    "mlp_product": {
+      "test_ari": {
+        "mean": 0.9159248497627139,
+        "std": 0.035930779392115766
+      },
+      "test_nmi": {
+        "mean": 0.8713213088776015,
+        "std": 0.040932816340175766
+      },
+      "val_select_score": {
+        "mean": 0.7339827075693368,
+        "std": 0.038213726105470865
+      },
+      "val_evaluate_score": {
+        "mean": 0.726977489311793,
+        "std": 0.06147560673450546
+      },
+      "test_score": {
+        "mean": 0.7842575415834634,
+        "std": 0.03355132323560008
+      },
+      "mass_min": {
+        "mean": 0.48154842946054865,
+        "std": 0.01517811597069566
+      },
+      "mean_entropy": {
+        "mean": 0.030314042451817104,
+        "std": 0.009685198071582711
+      },
+      "co_membership_agreement_oracle": {
+        "mean": 0.9579624060150376,
+        "std": 0.01796567860193686
+      },
+      "all_init_test_ari_mean": {
+        "mean": 0.8991817604562774,
+        "std": 0.0502744264982601
+      },
+      "mean_pairwise_ari_between_inits": {
+        "mean": 0.9480203421957413,
+        "std": 0.08973573477647691
+      },
+      "selected_vs_gmm_raw_test_agreement_ari": {
+        "mean": 0.9292430779701037,
+        "std": 0.024008242485595188
+      }
+    },
+    "gmm2_raw_soft": {
+      "test_ari": {
+        "mean": 0.9583706860799468,
+        "std": 0.012782834705521568
+      },
+      "test_nmi": {
+        "mean": 0.918826493028744,
+        "std": 0.019280647504073805
+      },
+      "val_select_score": {
+        "mean": 0.7326956523662786,
+        "std": 0.040621541169696886
+      },
+      "val_evaluate_score": {
+        "mean": 0.7265669314889664,
+        "std": 0.06117671205766407
+      },
+      "test_score": {
+        "mean": 0.7865649017501759,
+        "std": 0.03503311885424056
+      },
+      "mass_min": {
+        "mean": 0.4935010146788149,
+        "std": 0.006839595707350974
+      },
+      "mean_entropy": {
+        "mean": 0.023106820369474028,
+        "std": 0.007017777785931135
+      },
+      "co_membership_agreement_oracle": {
+        "mean": 0.9791854636591477,
+        "std": 0.006391388998493721
+      }
+    },
+    "gmm2_product_soft": {
+      "test_ari": {
+        "mean": 0.9505611460774315,
+        "std": 0.016843071403030634
+      },
+      "test_nmi": {
+        "mean": 0.9090483489639475,
+        "std": 0.02462864666056375
+      },
+      "val_select_score": {
+        "mean": 0.7313146968912958,
+        "std": 0.04272859103416168
+      },
+      "val_evaluate_score": {
+        "mean": 0.7271395227009269,
+        "std": 0.06107412185360031
+      },
+      "test_score": {
+        "mean": 0.7863536888056204,
+        "std": 0.035183234938453094
+      },
+      "mass_min": {
+        "mean": 0.4921757583666084,
+        "std": 0.00792366252623019
+      },
+      "mean_entropy": {
+        "mean": 0.007844469805092975,
+        "std": 0.001562667360809265
+      },
+      "co_membership_agreement_oracle": {
+        "mean": 0.9752807017543859,
+        "std": 0.00842151694924727
+      }
+    }
+  },
+  "score_ari_summary": {
+    "linear_raw": {
+      "mean_spearman": 0.12179968993000186,
+      "std_spearman": 0.35152923054706603,
+      "values": [
+        -0.3486385256233475,
+        0.18017984110308893,
+        0.2258396376029523,
+        0.6008540929590486,
+        -0.04923659639173309
+      ]
+    },
+    "quadratic_linear": {
+      "mean_spearman": -0.18557252519718526,
+      "std_spearman": 0.5342529169419299,
+      "values": [
+        -0.25312982708035064,
+        -0.7655239617588309,
+        0.36927447293799814,
+        -0.6335334559241806,
+        0.35505014583943784
+      ]
+    },
+    "mlp_product": {
+      "mean_spearman": -0.0006704570400803078,
+      "std_spearman": 0.5339147197599043,
+      "values": [
+        0.2601230124153421,
+        -0.6645312119093666,
+        -0.4523838666339657,
+        0.25041709177206134,
+        0.6030226891555273
+      ]
+    },
+    "pooled_gate_inits": {
+      "mean_spearman": 0.7051385307216878,
+      "std_spearman": 0.17179634606556216,
+      "values": [
+        0.7932243852413593,
+        0.8195033804385383,
+        0.5388321220334042,
+        0.5014505500458984,
+        0.8726822158492387
+      ]
+    }
+  },
+  "decomposition_summary": {
+    "oracle_parent": {
+      "gmm_child": {
+        "mean": 0.8610787044615875,
+        "std": 0.0295071697499821
+      },
+      "soft_child": {
+        "mean": 0.6516180191302858,
+        "std": 0.03273101467779559
+      }
+    },
+    "predicted_parent_gmm_root": {
+      "gmm_child": {
+        "mean": 0.8406391938159296,
+        "std": 0.03827839405963669
+      },
+      "soft_child": {
+        "mean": 0.6399105486253558,
+        "std": 0.033806796612345556
+      }
+    }
+  },
+  "decomposition_paired_differences": {
+    "gmm_child": {
+      "mean": 0.020439510645657986,
+      "std": 0.01098697240777473,
+      "ci95_low": 0.010809004714744044,
+      "ci95_high": 0.030070016576571927
+    },
+    "soft_child": {
+      "mean": 0.01170747050493015,
+      "std": 0.014682817159384265,
+      "ci95_low": -0.0011625861847466123,
+      "ci95_high": 0.024577527194606916
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "runtime_s": 21.18861222267151,
+      "methods": {
+        "gmm2_raw_soft": {
+          "val_select": {
+            "delta": 0.8213444252996864,
+            "perm_q95": 0.08252935479476134,
+            "score": 0.7388150705049251,
+            "mass_min": 0.49247803000053736,
+            "mass_max": 0.5075219699994628,
+            "mean_entropy": 0.019766452770197156
+          },
+          "val_evaluate": {
+            "delta": 0.7220315178472769,
+            "perm_q95": 0.0645580574798464,
+            "score": 0.6574734603674305,
+            "mass_min": 0.4948238529927674,
+            "mass_max": 0.5051761470072327,
+            "mean_entropy": 0.016569381409010115
+          },
+          "test": {
+            "delta": 0.7627703799333054,
+            "perm_q95": 0.03370335777621453,
+            "score": 0.7290670221570908,
+            "mass_min": 0.4947434175833349,
+            "mass_max": 0.5052565824166652,
+            "mean_entropy": 0.0272941185548198,
+            "ari": 0.9701501903171991,
+            "nmi": 0.936886499916614,
+            "co_membership_agreement_oracle": 0.9850751879699248
+          }
+        },
+        "gmm2_product_soft": {
+          "val_select": {
+            "delta": 0.8219598598451969,
+            "perm_q95": 0.08176632262703395,
+            "score": 0.740193537218163,
+            "mass_min": 0.4886778376781398,
+            "mass_max": 0.5113221623218602,
+            "mean_entropy": 0.009309315684347234
+          },
+          "val_evaluate": {
+            "delta": 0.7222681819697754,
+            "perm_q95": 0.06441029007818148,
+            "score": 0.6578578918915939,
+            "mass_min": 0.4940141914676511,
+            "mass_max": 0.505985808532349,
+            "mean_entropy": 0.006342009710157457
+          },
+          "test": {
+            "delta": 0.762969453650093,
+            "perm_q95": 0.034080258243985195,
+            "score": 0.7288891954061079,
+            "mass_min": 0.49471455275167914,
+            "mass_max": 0.5052854472483209,
+            "mean_entropy": 0.014119470467064923,
+            "ari": 0.9603005124873084,
+            "nmi": 0.9210733840828645,
+            "co_membership_agreement_oracle": 0.9801503759398497
+          }
+        },
+        "linear_raw": {
+          "val_select": {
+            "delta": 0.23926637187108257,
+            "perm_q95": 0.06667105705411841,
+            "score": 0.17259531481696416,
+            "mass_min": 0.15720990692797934,
+            "mass_max": 0.8427900930720209,
+            "mean_entropy": 0.031165038638644487
+          },
+          "val_evaluate": {
+            "delta": 0.1293890857899771,
+            "perm_q95": 0.051422990309687534,
+            "score": 0.07796609548028957,
+            "mass_min": 0.09990489581413271,
+            "mass_max": 0.9000951041858672,
+            "mean_entropy": 0.026573976547796047
+          },
+          "test": {
+            "delta": 0.18913815019712077,
+            "perm_q95": 0.02861441453870625,
+            "score": 0.16052373565841452,
+            "mass_min": 0.16415739739214297,
+            "mass_max": 0.8358426026078569,
+            "mean_entropy": 0.048242827624737486,
+            "ari": 0.10118897040222616,
+            "nmi": 0.22286943775271698,
+            "co_membership_agreement_oracle": 0.5500751879699248
+          },
+          "init_seed": 1,
+          "selected_init_seed": 1,
+          "all_init_test_ari_mean": 0.10987973074961017,
+          "all_init_test_ari_std": 0.010460625311117697,
+          "all_init_test_ari_min": 0.08883535345930889,
+          "all_init_test_ari_max": 0.12122809329292397,
+          "mean_pairwise_ari_between_inits": 0.4223193122961245,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.097999275963479
+        },
+        "quadratic_linear": {
+          "val_select": {
+            "delta": 0.7948522905877349,
+            "perm_q95": 0.06211722456255211,
+            "score": 0.7327350660251828,
+            "mass_min": 0.49898198268050975,
+            "mass_max": 0.5010180173194904,
+            "mean_entropy": 0.14384892915577474
+          },
+          "val_evaluate": {
+            "delta": 0.6956800230631779,
+            "perm_q95": 0.05637554284354622,
+            "score": 0.6393044802196317,
+            "mass_min": 0.4937926399902224,
+            "mass_max": 0.5062073600097775,
+            "mean_entropy": 0.15210606464874313
+          },
+          "test": {
+            "delta": 0.7384289606889101,
+            "perm_q95": 0.027242366463833597,
+            "score": 0.7111865942250765,
+            "mass_min": 0.4894234473566128,
+            "mass_max": 0.510576552643387,
+            "mean_entropy": 0.1429501045697625,
+            "ari": 0.9118042287432658,
+            "nmi": 0.8556408491236676,
+            "co_membership_agreement_oracle": 0.9559022556390977
+          },
+          "init_seed": 3,
+          "selected_init_seed": 3,
+          "all_init_test_ari_mean": 0.9090299514439091,
+          "all_init_test_ari_std": 0.019555699280995983,
+          "all_init_test_ari_min": 0.8739103209268696,
+          "all_init_test_ari_max": 0.9310522028233541,
+          "mean_pairwise_ari_between_inits": 0.9400974925916293,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.9214032595053154
+        },
+        "mlp_product": {
+          "val_select": {
+            "delta": 0.8187315341169343,
+            "perm_q95": 0.07659648018082094,
+            "score": 0.7421350539361133,
+            "mass_min": 0.4982554787727675,
+            "mass_max": 0.5017445212272326,
+            "mean_entropy": 0.03597634505043437
+          },
+          "val_evaluate": {
+            "delta": 0.7220999084752409,
+            "perm_q95": 0.06400654466062447,
+            "score": 0.6580933638146164,
+            "mass_min": 0.4962835480920462,
+            "mass_max": 0.5037164519079539,
+            "mean_entropy": 0.029279325911468538
+          },
+          "test": {
+            "delta": 0.7615588816288699,
+            "perm_q95": 0.032149312887203345,
+            "score": 0.7294095687416665,
+            "mass_min": 0.48830022051068345,
+            "mass_max": 0.5116997794893163,
+            "mean_entropy": 0.03649643151559359,
+            "ari": 0.9214031928068505,
+            "nmi": 0.8674861141630116,
+            "co_membership_agreement_oracle": 0.960701754385965
+          },
+          "init_seed": 4,
+          "selected_init_seed": 4,
+          "all_init_test_ari_mean": 0.8320487857603528,
+          "all_init_test_ari_std": 0.2928753537123587,
+          "all_init_test_ari_min": -0.0011888311424517795,
+          "all_init_test_ari_max": 0.9310524107055198,
+          "mean_pairwise_ari_between_inits": 0.7875571664928098,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.931052357175982
+        }
+      },
+      "score_ari": {
+        "linear_raw": {
+          "spearman_val_select_score_vs_test_ari": -0.3486385256233475,
+          "pvalue": 0.32348723178461464
+        },
+        "quadratic_linear": {
+          "spearman_val_select_score_vs_test_ari": -0.25312982708035064,
+          "pvalue": 0.4804148514487212
+        },
+        "mlp_product": {
+          "spearman_val_select_score_vs_test_ari": 0.2601230124153421,
+          "pvalue": 0.46794506708039135
+        },
+        "pooled_gate_inits": {
+          "spearman_val_select_score_vs_test_ari": 0.7932243852413593,
+          "pvalue": 1.7170804749027657e-07
+        }
+      },
+      "decomposition": {
+        "predicted_parent_coarse_test_ari": 0.9701501903171991,
+        "oracle_parent": {
+          "gmm_child": 0.8309209481485521,
+          "soft_child": 0.6341227752671231
+        },
+        "predicted_parent_gmm_root": {
+          "gmm_child": 0.8123108652030858,
+          "soft_child": 0.6195223628366522
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "runtime_s": 16.964670181274414,
+      "methods": {
+        "gmm2_raw_soft": {
+          "val_select": {
+            "delta": 0.7311036774577842,
+            "perm_q95": 0.06479375599079772,
+            "score": 0.6663099214669864,
+            "mass_min": 0.499734136796423,
+            "mass_max": 0.5002658632035769,
+            "mean_entropy": 0.03185085963969592
+          },
+          "val_evaluate": {
+            "delta": 0.8366714742652985,
+            "perm_q95": 0.05533728563317139,
+            "score": 0.7813341886321271,
+            "mass_min": 0.4994099790622784,
+            "mass_max": 0.5005900209377215,
+            "mean_entropy": 0.01908609309981994
+          },
+          "test": {
+            "delta": 0.8248136580261312,
+            "perm_q95": 0.03800516432939098,
+            "score": 0.7868084936967402,
+            "mass_min": 0.4971756976809363,
+            "mass_max": 0.5028243023190637,
+            "mean_entropy": 0.016537980502058208,
+            "ari": 0.9505009701941751,
+            "nmi": 0.9064836386360893,
+            "co_membership_agreement_oracle": 0.975250626566416
+          }
+        },
+        "gmm2_product_soft": {
+          "val_select": {
+            "delta": 0.7316310196084888,
+            "perm_q95": 0.07111530877454264,
+            "score": 0.6605157108339461,
+            "mass_min": 0.49963187577560186,
+            "mass_max": 0.5003681242243981,
+            "mean_entropy": 0.008059341860841104
+          },
+          "val_evaluate": {
+            "delta": 0.8374097782716468,
+            "perm_q95": 0.05602713437660696,
+            "score": 0.7813826438950398,
+            "mass_min": 0.498089162602342,
+            "mass_max": 0.501910837397658,
+            "mean_entropy": 0.007894108424520662
+          },
+          "test": {
+            "delta": 0.8244920406572929,
+            "perm_q95": 0.03896299442941794,
+            "score": 0.7855290462278749,
+            "mass_min": 0.49426048922666044,
+            "mass_max": 0.5057395107733396,
+            "mean_entropy": 0.007671740898368218,
+            "ari": 0.9505009701941751,
+            "nmi": 0.9064836386360893,
+            "co_membership_agreement_oracle": 0.975250626566416
+          }
+        },
+        "linear_raw": {
+          "val_select": {
+            "delta": 0.1583740147397572,
+            "perm_q95": 0.04933159223965819,
+            "score": 0.10904242250009902,
+            "mass_min": 0.1459185463851713,
+            "mass_max": 0.8540814536148292,
+            "mean_entropy": 0.04968479243465398
+          },
+          "val_evaluate": {
+            "delta": 0.2950063811855408,
+            "perm_q95": 0.0529616395239047,
+            "score": 0.2420447416616361,
+            "mass_min": 0.14976206857032198,
+            "mass_max": 0.8502379314296782,
+            "mean_entropy": 0.04363725859675825
+          },
+          "test": {
+            "delta": 0.25111293927330625,
+            "perm_q95": 0.029381472600703163,
+            "score": 0.22173146667260307,
+            "mass_min": 0.16144981509771458,
+            "mass_max": 0.8385501849022848,
+            "mean_entropy": 0.04111605585296833,
+            "ari": 0.09802513606916569,
+            "nmi": 0.2196955061119616,
+            "co_membership_agreement_oracle": 0.5484837092731829
+          },
+          "init_seed": 2,
+          "selected_init_seed": 2,
+          "all_init_test_ari_mean": 0.08163059968111319,
+          "all_init_test_ari_std": 0.043305500013783714,
+          "all_init_test_ari_min": -0.0010350081144636174,
+          "all_init_test_ari_max": 0.10766750767789797,
+          "mean_pairwise_ari_between_inits": 0.2882071695493819,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.08869178107904611
+        },
+        "quadratic_linear": {
+          "val_select": {
+            "delta": 0.7050993310013807,
+            "perm_q95": 0.0554737576711755,
+            "score": 0.6496255733302052,
+            "mass_min": 0.4562833538521548,
+            "mass_max": 0.5437166461478451,
+            "mean_entropy": 0.1686091066487612
+          },
+          "val_evaluate": {
+            "delta": 0.819763263202153,
+            "perm_q95": 0.05020856365781631,
+            "score": 0.7695546995443366,
+            "mass_min": 0.4857325897518487,
+            "mass_max": 0.5142674102481513,
+            "mean_entropy": 0.10013621782692365
+          },
+          "test": {
+            "delta": 0.7940299167981673,
+            "perm_q95": 0.03354630874554433,
+            "score": 0.7604836080526229,
+            "mass_min": 0.4724154160486557,
+            "mass_max": 0.527584583951344,
+            "mean_entropy": 0.11979715858509314,
+            "ari": 0.8833085931886043,
+            "nmi": 0.8347636587075119,
+            "co_membership_agreement_oracle": 0.9416541353383459
+          },
+          "init_seed": 3,
+          "selected_init_seed": 3,
+          "all_init_test_ari_mean": 0.9090049828134708,
+          "all_init_test_ari_std": 0.016888246238618922,
+          "all_init_test_ari_min": 0.8833085931886043,
+          "all_init_test_ari_max": 0.9407516415163886,
+          "mean_pairwise_ari_between_inits": 0.9807747208084845,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.9118047330945463
+        },
+        "mlp_product": {
+          "val_select": {
+            "delta": 0.7316206659253566,
+            "perm_q95": 0.06067540237411462,
+            "score": 0.670945263551242,
+            "mass_min": 0.4799647449934322,
+            "mass_max": 0.5200352550065679,
+            "mean_entropy": 0.0435002753757019
+          },
+          "val_evaluate": {
+            "delta": 0.8384371964440755,
+            "perm_q95": 0.056437284041323955,
+            "score": 0.7819999124027516,
+            "mass_min": 0.48640580500110486,
+            "mass_max": 0.513594194998895,
+            "mean_entropy": 0.020688245879778303
+          },
+          "test": {
+            "delta": 0.8212887326894354,
+            "perm_q95": 0.03688263497073282,
+            "score": 0.7844060977187025,
+            "mass_min": 0.4844049015390719,
+            "mass_max": 0.515595098460928,
+            "mean_entropy": 0.02090978234464753,
+            "ari": 0.9310524107055198,
+            "nmi": 0.8900706416249017,
+            "co_membership_agreement_oracle": 0.9655263157894737
+          },
+          "init_seed": 1,
+          "selected_init_seed": 1,
+          "all_init_test_ari_mean": 0.9378519017960498,
+          "all_init_test_ari_std": 0.00800271652851379,
+          "all_init_test_ari_min": 0.9310524107055198,
+          "all_init_test_ari_max": 0.9505010199418656,
+          "mean_pairwise_ari_between_inits": 0.9900133429631415,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.9603006361488008
+        }
+      },
+      "score_ari": {
+        "linear_raw": {
+          "spearman_val_select_score_vs_test_ari": 0.18017984110308893,
+          "pvalue": 0.6184050539149765
+        },
+        "quadratic_linear": {
+          "spearman_val_select_score_vs_test_ari": -0.7655239617588309,
+          "pvalue": 0.009854697352237275
+        },
+        "mlp_product": {
+          "spearman_val_select_score_vs_test_ari": -0.6645312119093666,
+          "pvalue": 0.0360723541634534
+        },
+        "pooled_gate_inits": {
+          "spearman_val_select_score_vs_test_ari": 0.8195033804385383,
+          "pvalue": 3.047973834941207e-08
+        }
+      },
+      "decomposition": {
+        "predicted_parent_coarse_test_ari": 0.9505009701941751,
+        "oracle_parent": {
+          "gmm_child": 0.854630649146658,
+          "soft_child": 0.6287738648127975
+        },
+        "predicted_parent_gmm_root": {
+          "gmm_child": 0.8227548363221929,
+          "soft_child": 0.6252210751965092
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "runtime_s": 14.618214130401611,
+      "methods": {
+        "gmm2_raw_soft": {
+          "val_select": {
+            "delta": 0.8279554355349905,
+            "perm_q95": 0.06783064230744622,
+            "score": 0.7601247932275443,
+            "mass_min": 0.4940298712062933,
+            "mass_max": 0.5059701287937066,
+            "mean_entropy": 0.015795141449957608
+          },
+          "val_evaluate": {
+            "delta": 0.8657930766277304,
+            "perm_q95": 0.06576342495650009,
+            "score": 0.8000296516712303,
+            "mass_min": 0.4990809286483598,
+            "mass_max": 0.5009190713516403,
+            "mean_entropy": 0.010481737519972214
+          },
+          "test": {
+            "delta": 0.838858879253852,
+            "perm_q95": 0.03456830790771652,
+            "score": 0.8042905713461356,
+            "mass_min": 0.4964079831106843,
+            "mass_max": 0.5035920168893158,
+            "mean_entropy": 0.02089893088134815,
+            "ari": 0.9701501903171991,
+            "nmi": 0.936886499916614,
+            "co_membership_agreement_oracle": 0.9850751879699248
+          }
+        },
+        "gmm2_product_soft": {
+          "val_select": {
+            "delta": 0.8276516712651207,
+            "perm_q95": 0.06764708685655982,
+            "score": 0.7600045844085609,
+            "mass_min": 0.4976527257083228,
+            "mass_max": 0.5023472742916772,
+            "mean_entropy": 0.006858104752411744
+          },
+          "val_evaluate": {
+            "delta": 0.8658907038030041,
+            "perm_q95": 0.06515298545118674,
+            "score": 0.8007377183518174,
+            "mass_min": 0.49752497788174105,
+            "mass_max": 0.502475022118259,
+            "mean_entropy": 0.0056050463806047775
+          },
+          "test": {
+            "delta": 0.8388953955013507,
+            "perm_q95": 0.034890634733997755,
+            "score": 0.8040047607673529,
+            "mass_min": 0.493308708171824,
+            "mass_max": 0.506691291828176,
+            "mean_entropy": 0.01308141401883412,
+            "ari": 0.9603005424115152,
+            "nmi": 0.9291252238549076,
+            "co_membership_agreement_oracle": 0.9801503759398497
+          }
+        },
+        "linear_raw": {
+          "val_select": {
+            "delta": 0.25368319787793636,
+            "perm_q95": 0.05942506613354901,
+            "score": 0.19425813174438736,
+            "mass_min": 0.1641670434269934,
+            "mass_max": 0.8358329565730067,
+            "mean_entropy": 0.038777702324997915
+          },
+          "val_evaluate": {
+            "delta": 0.16230617769374955,
+            "perm_q95": 0.05413991990726882,
+            "score": 0.10816625778648073,
+            "mass_min": 0.17315490979111328,
+            "mass_max": 0.8268450902088864,
+            "mean_entropy": 0.042563897708139516
+          },
+          "test": {
+            "delta": 0.23619918506061977,
+            "perm_q95": 0.025456236935387188,
+            "score": 0.2107429481252326,
+            "mass_min": 0.1810303505785162,
+            "mass_max": 0.8189696494214844,
+            "mean_entropy": 0.04304596625888363,
+            "ari": 0.1283101612009349,
+            "nmi": 0.24848318906714242,
+            "co_membership_agreement_oracle": 0.5637092731829574
+          },
+          "init_seed": 0,
+          "selected_init_seed": 0,
+          "all_init_test_ari_mean": 0.14241272555135812,
+          "all_init_test_ari_std": 0.01661197385119759,
+          "all_init_test_ari_min": 0.10440309382004584,
+          "all_init_test_ari_max": 0.16266937430844336,
+          "mean_pairwise_ari_between_inits": 0.2207229826197627,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.1319316630266946
+        },
+        "quadratic_linear": {
+          "val_select": {
+            "delta": 0.7958043879407537,
+            "perm_q95": 0.05611796268305669,
+            "score": 0.739686425257697,
+            "mass_min": 0.4999106725525479,
+            "mass_max": 0.5000893274474522,
+            "mean_entropy": 0.14443801590790353
+          },
+          "val_evaluate": {
+            "delta": 0.8396519428499851,
+            "perm_q95": 0.052623813884823636,
+            "score": 0.7870281289651615,
+            "mass_min": 0.49778236387448077,
+            "mass_max": 0.5022176361255193,
+            "mean_entropy": 0.11774584909957726
+          },
+          "test": {
+            "delta": 0.8114097703096581,
+            "perm_q95": 0.027333917009899445,
+            "score": 0.7840758532997587,
+            "mass_min": 0.4928924123579227,
+            "mass_max": 0.5071075876420774,
+            "mean_entropy": 0.13416490226390423,
+            "ari": 0.9407515224242406,
+            "nmi": 0.8888430835988416,
+            "co_membership_agreement_oracle": 0.9703759398496241
+          },
+          "init_seed": 4,
+          "selected_init_seed": 4,
+          "all_init_test_ari_mean": 0.9526564581120613,
+          "all_init_test_ari_std": 0.028798237820399426,
+          "all_init_test_ari_min": 0.8833085931886043,
+          "all_init_test_ari_max": 0.9800500050125616,
+          "mean_pairwise_ari_between_inits": 0.9564042959182356,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.9701501977421495
+        },
+        "mlp_product": {
+          "val_select": {
+            "delta": 0.8242538216129063,
+            "perm_q95": 0.06464751801555861,
+            "score": 0.7596063035973477,
+            "mass_min": 0.49465072344128314,
+            "mass_max": 0.5053492765587168,
+            "mean_entropy": 0.029756327868529543
+          },
+          "val_evaluate": {
+            "delta": 0.8645351065462896,
+            "perm_q95": 0.06396792417028459,
+            "score": 0.800567182376005,
+            "mass_min": 0.4905150135711161,
+            "mass_max": 0.5094849864288837,
+            "mean_entropy": 0.01837994157585608
+          },
+          "test": {
+            "delta": 0.8368541933579992,
+            "perm_q95": 0.03436698457535805,
+            "score": 0.8024872087826411,
+            "mass_min": 0.48160853607874365,
+            "mass_max": 0.5183914639212562,
+            "mean_entropy": 0.03135146463653158,
+            "ari": 0.9214033310418852,
+            "nmi": 0.878206370275627,
+            "co_membership_agreement_oracle": 0.960701754385965
+          },
+          "init_seed": 0,
+          "selected_init_seed": 0,
+          "all_init_test_ari_mean": 0.9252780086009904,
+          "all_init_test_ari_std": 0.009332303958059255,
+          "all_init_test_ari_min": 0.911804406020296,
+          "all_init_test_ari_max": 0.9407516415163886,
+          "mean_pairwise_ari_between_inits": 0.9853678486629595,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.9310524772275481
+        }
+      },
+      "score_ari": {
+        "linear_raw": {
+          "spearman_val_select_score_vs_test_ari": 0.2258396376029523,
+          "pvalue": 0.5304110596154099
+        },
+        "quadratic_linear": {
+          "spearman_val_select_score_vs_test_ari": 0.36927447293799814,
+          "pvalue": 0.29364509142295697
+        },
+        "mlp_product": {
+          "spearman_val_select_score_vs_test_ari": -0.4523838666339657,
+          "pvalue": 0.18927503311325736
+        },
+        "pooled_gate_inits": {
+          "spearman_val_select_score_vs_test_ari": 0.5388321220334042,
+          "pvalue": 0.0021252289860991484
+        }
+      },
+      "decomposition": {
+        "predicted_parent_coarse_test_ari": 0.9701501903171991,
+        "oracle_parent": {
+          "gmm_child": 0.8979335275437099,
+          "soft_child": 0.707327451974446
+        },
+        "predicted_parent_gmm_root": {
+          "gmm_child": 0.8911160629423925,
+          "soft_child": 0.6991504643576852
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "runtime_s": 18.28961205482483,
+      "methods": {
+        "gmm2_raw_soft": {
+          "val_select": {
+            "delta": 0.794303991563488,
+            "perm_q95": 0.06597951256616905,
+            "score": 0.7283244789973189,
+            "mass_min": 0.4987084680379858,
+            "mass_max": 0.5012915319620141,
+            "mean_entropy": 0.029261768489760014
+          },
+          "val_evaluate": {
+            "delta": 0.7458722782726901,
+            "perm_q95": 0.05395620485550825,
+            "score": 0.6919160734171819,
+            "mass_min": 0.49509962811485003,
+            "mass_max": 0.5049003718851499,
+            "mean_entropy": 0.01819893126892314
+          },
+          "test": {
+            "delta": 0.8593241118234154,
+            "perm_q95": 0.037061336055068284,
+            "score": 0.8222627757683472,
+            "mass_min": 0.49580510103796027,
+            "mass_max": 0.5041948989620396,
+            "mean_entropy": 0.017086156805999307,
+            "ari": 0.9603005124873084,
+            "nmi": 0.9210733840828645,
+            "co_membership_agreement_oracle": 0.9801503759398497
+          }
+        },
+        "gmm2_product_soft": {
+          "val_select": {
+            "delta": 0.7947584008263799,
+            "perm_q95": 0.06727808654083545,
+            "score": 0.7274803142855445,
+            "mass_min": 0.4948338201601296,
+            "mass_max": 0.5051661798398704,
+            "mean_entropy": 0.009281397656507182
+          },
+          "val_evaluate": {
+            "delta": 0.7457625431663386,
+            "perm_q95": 0.052730909615422435,
+            "score": 0.6930316335509161,
+            "mass_min": 0.49096948777116617,
+            "mass_max": 0.5090305122288339,
+            "mean_entropy": 0.008372654483160599
+          },
+          "test": {
+            "delta": 0.8597060594814914,
+            "perm_q95": 0.03704419264603029,
+            "score": 0.822661866835461,
+            "mass_min": 0.49548760632162503,
+            "mass_max": 0.504512393678375,
+            "mean_entropy": 0.0027745530753473676,
+            "ari": 0.9603005124873084,
+            "nmi": 0.9210733840828645,
+            "co_membership_agreement_oracle": 0.9801503759398497
+          }
+        },
+        "linear_raw": {
+          "val_select": {
+            "delta": 0.2464024309738453,
+            "perm_q95": 0.05607776912701267,
+            "score": 0.1903246618468326,
+            "mass_min": 0.1774837708899399,
+            "mass_max": 0.8225162291100598,
+            "mean_entropy": 0.03583720557609274
+          },
+          "val_evaluate": {
+            "delta": 0.1159021915140781,
+            "perm_q95": 0.04923545028621998,
+            "score": 0.06666674122785812,
+            "mass_min": 0.14839536341557258,
+            "mass_max": 0.8516046365844271,
+            "mean_entropy": 0.03373923371175984
+          },
+          "test": {
+            "delta": 0.19865444478196315,
+            "perm_q95": 0.028978315635312366,
+            "score": 0.16967612914665078,
+            "mass_min": 0.17734816876608447,
+            "mass_max": 0.8226518312339148,
+            "mean_entropy": 0.03757427328700921,
+            "ari": 0.12474397835779823,
+            "nmi": 0.2452560752448097,
+            "co_membership_agreement_oracle": 0.5619172932330827
+          },
+          "init_seed": 6,
+          "selected_init_seed": 6,
+          "all_init_test_ari_mean": 0.10979052000414943,
+          "all_init_test_ari_std": 0.029754045602345326,
+          "all_init_test_ari_min": 0.029401474201720828,
+          "all_init_test_ari_max": 0.12474397835779823,
+          "mean_pairwise_ari_between_inits": 0.38564538795092784,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.11769708767996295
+        },
+        "quadratic_linear": {
+          "val_select": {
+            "delta": 0.7690775883997976,
+            "perm_q95": 0.0595508922632109,
+            "score": 0.7095266961365867,
+            "mass_min": 0.4813277366658417,
+            "mass_max": 0.5186722633341581,
+            "mean_entropy": 0.13268345632581333
+          },
+          "val_evaluate": {
+            "delta": 0.7180577711006237,
+            "perm_q95": 0.047392539686529386,
+            "score": 0.6706652314140944,
+            "mass_min": 0.4816032254979642,
+            "mass_max": 0.5183967745020358,
+            "mean_entropy": 0.1394165512444855
+          },
+          "test": {
+            "delta": 0.8296485365905557,
+            "perm_q95": 0.028693173646102393,
+            "score": 0.8009553629444534,
+            "mass_min": 0.48903670005965866,
+            "mass_max": 0.5109632999403413,
+            "mean_entropy": 0.13460306635975297,
+            "ari": 0.9310524107055198,
+            "nmi": 0.8900706416249017,
+            "co_membership_agreement_oracle": 0.9655263157894737
+          },
+          "init_seed": 0,
+          "selected_init_seed": 0,
+          "all_init_test_ari_mean": 0.9573957835506939,
+          "all_init_test_ari_std": 0.013107358945313553,
+          "all_init_test_ari_min": 0.9310524107055198,
+          "all_init_test_ari_max": 0.9800500050125616,
+          "mean_pairwise_ari_between_inits": 0.9668998999125411,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.9118042400446977
+        },
+        "mlp_product": {
+          "val_select": {
+            "delta": 0.7937934714467705,
+            "perm_q95": 0.06410471834492991,
+            "score": 0.7296887531018406,
+            "mass_min": 0.47334547520846876,
+            "mass_max": 0.5266545247915311,
+            "mean_entropy": 0.020250556160098312
+          },
+          "val_evaluate": {
+            "delta": 0.7427811716608921,
+            "perm_q95": 0.054192692220177634,
+            "score": 0.6885884794407144,
+            "mass_min": 0.47487827515796965,
+            "mass_max": 0.5251217248420305,
+            "mean_entropy": 0.02385038502313213
+          },
+          "test": {
+            "delta": 0.8567922592699686,
+            "perm_q95": 0.03853436024276146,
+            "score": 0.8182578990272071,
+            "mass_min": 0.4845228621953399,
+            "mass_max": 0.51547713780466,
+            "mean_entropy": 0.020481972551247556,
+            "ari": 0.9505010199418656,
+            "nmi": 0.9154250226934265,
+            "co_membership_agreement_oracle": 0.975250626566416
+          },
+          "init_seed": 7,
+          "selected_init_seed": 7,
+          "all_init_test_ari_mean": 0.9417416236433189,
+          "all_init_test_ari_std": 0.008515515953466855,
+          "all_init_test_ari_min": 0.9310524107055198,
+          "all_init_test_ari_max": 0.9505010199418656,
+          "mean_pairwise_ari_between_inits": 0.9860434088763045,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.9310523197572266
+        }
+      },
+      "score_ari": {
+        "linear_raw": {
+          "spearman_val_select_score_vs_test_ari": 0.6008540929590486,
+          "pvalue": 0.06619940473185108
+        },
+        "quadratic_linear": {
+          "spearman_val_select_score_vs_test_ari": -0.6335334559241806,
+          "pvalue": 0.04922797854849216
+        },
+        "mlp_product": {
+          "spearman_val_select_score_vs_test_ari": 0.25041709177206134,
+          "pvalue": 0.4852904889048917
+        },
+        "pooled_gate_inits": {
+          "spearman_val_select_score_vs_test_ari": 0.5014505500458984,
+          "pvalue": 0.004757532223473882
+        }
+      },
+      "decomposition": {
+        "predicted_parent_coarse_test_ari": 0.9603005124873084,
+        "oracle_parent": {
+          "gmm_child": 0.8851752184866737,
+          "soft_child": 0.6330776240427183
+        },
+        "predicted_parent_gmm_root": {
+          "gmm_child": 0.8715342988033802,
+          "soft_child": 0.6361620161059702
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "runtime_s": 18.76117706298828,
+      "methods": {
+        "gmm2_raw_soft": {
+          "val_select": {
+            "delta": 0.8379564885725017,
+            "perm_q95": 0.06805249093788274,
+            "score": 0.7699039976346189,
+            "mass_min": 0.482554567352835,
+            "mass_max": 0.517445432647165,
+            "mean_entropy": 0.018859879497759448
+          },
+          "val_evaluate": {
+            "delta": 0.7658477797786984,
+            "perm_q95": 0.0637664964218358,
+            "score": 0.7020812833568626,
+            "mass_min": 0.49136028747956717,
+            "mass_max": 0.5086397125204329,
+            "mean_entropy": 0.023588211361311614
+          },
+          "test": {
+            "delta": 0.8164497719295873,
+            "perm_q95": 0.02605412614702176,
+            "score": 0.7903956457825656,
+            "mass_min": 0.48951515941371887,
+            "mass_max": 0.5104848405862811,
+            "mean_entropy": 0.025948114567517035,
+            "ari": 0.9407515670838522,
+            "nmi": 0.8928024425915387,
+            "co_membership_agreement_oracle": 0.9703759398496241
+          }
+        },
+        "gmm2_product_soft": {
+          "val_select": {
+            "delta": 0.8381750952575855,
+            "perm_q95": 0.06979575754732102,
+            "score": 0.7683793377102645,
+            "mass_min": 0.48008253251084754,
+            "mass_max": 0.5199174674891524,
+            "mean_entropy": 0.005714189071357614
+          },
+          "val_evaluate": {
+            "delta": 0.7663539864574491,
+            "perm_q95": 0.06366626064218205,
+            "score": 0.7026877258152671,
+            "mass_min": 0.485138493207617,
+            "mass_max": 0.5148615067923831,
+            "mean_entropy": 0.012543313919910813
+          },
+          "test": {
+            "delta": 0.8167159296199689,
+            "perm_q95": 0.02603235482866364,
+            "score": 0.7906835747913052,
+            "mass_min": 0.4876736049298833,
+            "mass_max": 0.5123263950701167,
+            "mean_entropy": 0.011724242399250705,
+            "ari": 0.9214031928068505,
+            "nmi": 0.8674861141630116,
+            "co_membership_agreement_oracle": 0.960701754385965
+          }
+        },
+        "linear_raw": {
+          "val_select": {
+            "delta": 0.22812167721505894,
+            "perm_q95": 0.06087551607395298,
+            "score": 0.16724616114110596,
+            "mass_min": 0.18579859528219725,
+            "mass_max": 0.8142014047178033,
+            "mean_entropy": 0.05557118525699818
+          },
+          "val_evaluate": {
+            "delta": 0.23455172628678334,
+            "perm_q95": 0.04865401858724334,
+            "score": 0.18589770769954,
+            "mass_min": 0.18064249112072023,
+            "mass_max": 0.8193575088792797,
+            "mean_entropy": 0.03714003607650969
+          },
+          "test": {
+            "delta": 0.22706998399372091,
+            "perm_q95": 0.028676199668468436,
+            "score": 0.19839378432525248,
+            "mass_min": 0.14606919917563144,
+            "mass_max": 0.8539308008243683,
+            "mean_entropy": 0.042198106586827926,
+            "ari": 0.08883535345930889,
+            "nmi": 0.21020079396118838,
+            "co_membership_agreement_oracle": 0.543859649122807
+          },
+          "init_seed": 0,
+          "selected_init_seed": 0,
+          "all_init_test_ari_mean": 0.08883103570269979,
+          "all_init_test_ari_std": 0.038417738048642854,
+          "all_init_test_ari_min": -0.000659344629502511,
+          "all_init_test_ari_max": 0.1507635700391669,
+          "mean_pairwise_ari_between_inits": 0.21568385962809553,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.1010752688172043
+        },
+        "quadratic_linear": {
+          "val_select": {
+            "delta": 0.8047382258985536,
+            "perm_q95": 0.05812442127372289,
+            "score": 0.7466138046248307,
+            "mass_min": 0.45355391937155964,
+            "mass_max": 0.5464460806284405,
+            "mean_entropy": 0.1423136442163208
+          },
+          "val_evaluate": {
+            "delta": 0.7362067970915382,
+            "perm_q95": 0.050428996082802914,
+            "score": 0.6857778010087353,
+            "mass_min": 0.46402536793369864,
+            "mass_max": 0.5359746320663012,
+            "mean_entropy": 0.14194691920291697
+          },
+          "test": {
+            "delta": 0.7874500296870779,
+            "perm_q95": 0.022662434828678378,
+            "score": 0.7647875948583995,
+            "mass_min": 0.46368219180273756,
+            "mass_max": 0.5363178081972626,
+            "mean_entropy": 0.1340960214921901,
+            "ari": 0.8276715976383395,
+            "nmi": 0.7781907933924838,
+            "co_membership_agreement_oracle": 0.9138345864661654
+          },
+          "init_seed": 1,
+          "selected_init_seed": 1,
+          "all_init_test_ari_mean": 0.8369093076368055,
+          "all_init_test_ari_std": 0.018453788543040386,
+          "all_init_test_ari_min": 0.8185744029296823,
+          "all_init_test_ari_max": 0.8739103209268696,
+          "mean_pairwise_ari_between_inits": 0.9797045159209301,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.8645630042415011
+        },
+        "mlp_product": {
+          "val_select": {
+            "delta": 0.8346163838735654,
+            "perm_q95": 0.06707822021342551,
+            "score": 0.7675381636601399,
+            "mass_min": 0.46152572488679183,
+            "mass_max": 0.538474275113208,
+            "mean_entropy": 0.02208670780432141
+          },
+          "val_evaluate": {
+            "delta": 0.7651761898349205,
+            "perm_q95": 0.0595376813100433,
+            "score": 0.7056385085248772,
+            "mass_min": 0.47077858947135,
+            "mass_max": 0.5292214105286498,
+            "mean_entropy": 0.022457952002127336
+          },
+          "test": {
+            "delta": 0.8129329238546164,
+            "perm_q95": 0.02620599020751645,
+            "score": 0.7867269336470999,
+            "mass_min": 0.4626190636963775,
+            "mass_max": 0.5373809363036223,
+            "mean_entropy": 0.02427664814480797,
+            "ari": 0.8552642943174484,
+            "nmi": 0.8054183956310411,
+            "co_membership_agreement_oracle": 0.9276315789473685
+          },
+          "init_seed": 4,
+          "selected_init_seed": 4,
+          "all_init_test_ari_mean": 0.8589884824806747,
+          "all_init_test_ari_std": 0.006490011089018332,
+          "all_init_test_ari_min": 0.8460165464675945,
+          "all_init_test_ari_max": 0.8645622202138717,
+          "mean_pairwise_ari_between_inits": 0.9911199439834916,
+          "selected_vs_gmm_raw_test_agreement_ari": 0.8927575995409607
+        }
+      },
+      "score_ari": {
+        "linear_raw": {
+          "spearman_val_select_score_vs_test_ari": -0.04923659639173309,
+          "pvalue": 0.8925556689885619
+        },
+        "quadratic_linear": {
+          "spearman_val_select_score_vs_test_ari": 0.35505014583943784,
+          "pvalue": 0.3140524544456473
+        },
+        "mlp_product": {
+          "spearman_val_select_score_vs_test_ari": 0.6030226891555273,
+          "pvalue": 0.06496937365680562
+        },
+        "pooled_gate_inits": {
+          "spearman_val_select_score_vs_test_ari": 0.8726822158492387,
+          "pvalue": 3.251957992066193e-10
+        }
+      },
+      "decomposition": {
+        "predicted_parent_coarse_test_ari": 0.9407515670838522,
+        "oracle_parent": {
+          "gmm_child": 0.8367331789823439,
+          "soft_child": 0.6547883795543444
+        },
+        "predicted_parent_gmm_root": {
+          "gmm_child": 0.8054799058085962,
+          "soft_child": 0.6194968246299618
+        }
+      }
+    }
+  ]
+}
