@@ -280,3 +280,9 @@ GMM 基线测试 ARI 0.9584±0.0128；hybrid β∈{0, 0.1, 1.0} 测试 ARI/NMI/v
 **措辞收紧（§13 已同步修改）**：①对称族：总体解析并列与 20 种子有限样本结果分开陈述，CI 含 0 不作统计等价宣称（无预设等价界值）；`0.3913±0.0062` 的 ± 为配对差标准差，并给出 t₉ CI [0.3869, 0.3958]。②"ΔR 最优划分与真值无关"改为"在该族与当前优化设置下观察到高分（val ΔR）但与真值不一致的解"，不作全局最优性质宣称，并与 identifiable 族 direct-Q 根诊断分开报告。③difficulty 拆为两个边界：被评分候选是训练后 splitter 在 val_select 的预测（非 oracle 真根）；边界一为置换接受规则在该设置下的漏接受/功效不足（Δ 与 q95 差距小，n_perm=100 时 q95 估计粗；事后高 ARI 来自不同协议的无接受运行、划分口径亦不同），不证明 ΔR 在所有场景失败；边界二为高分不保证语义正确。④Δ−H<0 限定 easy_v1 已测 oracle 节点与 ε∈{0.5,1,2}；望远镜恒等式 4.44e-16 仅为实现自检。⑤区间：存储 CI 多为 1.96·SE 的 z 口径（脚本生成），可引用区间以逐种子复算的 t 区间为准（root_soft 20 种子：t₁₉ CI [−0.0395,−0.0087]，结论不变）。
 
 **划分清单（paper2 侧；manifest 的"60/20/20"只描述存档 easy_v1 npz，不覆盖后期脚本）**：`baseline_train_test` 用存档划分 npz（`make_hier_split`，seed0，60/20/20，idx 排序）；`root_soft_learning`（5 种子）60/20/20（`root_soft_learning.py:166-167`，val 整体用于选择分数，无单独 val_evaluate）；`root_soft_learning_20seeds`、`hybrid_root_model`、`gate_diagnostics`、`recursive_tree_learning` 用四分 60/10/10/20（train/val_select/val_evaluate/test，各脚本 config 或 `split_four_way`）；`direct_q_diagnostic` 在 test 切分（400 点）上优化（transductive 诊断）；`difficulty_baselines` 重新以 seed0 做 60/20/20 分层划分（覆盖存档、不使用其原划分）；`recursive_tree_learning` 的 difficulty 组同样是四分（seed=0）。`candidate_partitions`、`node_diagnostics`/`oracle_gain_table`、`multiseed_symmetric_subspace`、`identifiable_subspace_partitions` 为整数据集诊断/候选评分（用真标签构造候选），无 train/test 划分，不得作泛化证据。各结果引用时以本清单为准。
+
+---
+
+## 15. 定稿补充：与复核结论的同步项（2026-12-24 第二轮复核落实）
+
+本节把第二轮复核的限定表述同步到论文二侧记录，避免摘要与明细不一致：①对称族维持"总体解析并列 + 有限种子结果相容"，不作统计等价宣称；②difficulty 两边界（val_select 上训练后候选根的漏接受/功效不足；当前优化设置下高分低 ARI 解）按 §14 口径引用，不再合并为笼统的"ΔR 失败"；③ΔR−H 限定已测 oracle 节点/参数，望远镜恒等式仅为实现自检；④当前证据状态（与基线 §11、主张卡一致）：在指定共享子空间族上候选配对总体得分可区分、对称族总体并列，构成评分性质与边界证据；**尚未证明当前模型能可靠无监督学出层级，也未证明优于 GMM**。主推断设定决议见基线 §11（归纳式为主、transductive 仅诊断），主张卡 S2-A/S2-B 已同步更新。
