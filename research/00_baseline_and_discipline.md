@@ -56,3 +56,7 @@
 
 1. **论文一统计量定义**：研究对象是"组内协方差"的编码率（须中心化定义并全链条重新评价），还是"包含均值方向的未中心化二阶矩"编码率（须准确命名为对原点的二阶矩、并按 §3.2 公式解释相互作用）？选择依据应是研究问题本身，不是哪版分类结果更好；两个版本若并列出现，必须分别命名、分别评价。
 2. **论文二主推断设定**：建议缺省为**归纳式预测为主设定**（新样本逐个推断，基线同等参数化条件），transductive 批内优化仅作单独诊断（基线须获相同批访问）。若作者的应用场景另有要求（如必须批次转导），改设定须在确认性实验预登记时写明并同步改基线协议。当前 hybrid 属"归纳推断 + 训练期自由 Q"的混合形态，主张表述须如实标注（见 `paper2_static_audit.md` §2.4）。
+
+## 8. 第四批材料状态更新（2026-12-24）
+
+用户已把两个项目的完整代码目录打包为 `paper1.zip`/`paper2.zip` 推送到本分支（提交 `c6a472b`）。已解压落位至 `zentropy_project/paper1|paper2/`，此前附件的 `shared/` 模块、`data_manifest.json` 与三份结果 JSON 一并归位。**包内不含任何 results 文件**：论文一 `run_multiseed.py`（10 种子协议）、`run_k_selection.py`、`sample_size_curves.py`、`diagnose_corr_sign.py` 与论文二 `recursive_tree_learning.py`、`multiseed_symmetric.py`、`compare_identifiable.py`、`compare_partitions.py`、`diagnostics.py`、`run_baselines.py`、`difficulty_baselines.py` 的代码已全部审完（论文一 §8、论文二 §12），数值层面仍缺：论文一全部结果（仅 high-dim 一组 JSON 已有）、论文二除 direct-Q/hybrid 根节点两组之外的全部结果，以及 `shared/coding_rate.py` 独立文件与依赖锁定。冻结结论（§6）与待决定义（§7）不变；补齐数值前不升级任何表述等级。

@@ -45,7 +45,7 @@ R_eps(M) = 0.5 * logdet(I + (d/eps²) * M),  eps=1.0, d=6 ⇒ 因子 6
 ### 2.3 参数 β、ε、τ 的实际尺度
 
 - `EPS=1.0` 在全部脚本中固定，**包内无 ε 敏感性实验**。注意 ε 与数据整体尺度等价：`X→sX` 等价于 `eps→eps/s`。结论对 ε 的稳健性未检。
-- hybrid：`BETAS=[0.0, 0.1, 1.0]`，`TAU=1.0` 固定（τ 为变分熵项系数 `τ·q·log q`，p11）。β=1 时 `β·ΔR≈0.79`，与 `L_fit≈1.63` 同量级——**β=1 不是小正则，而是与似然项等量级的目标项**。这意味着"β 大到该量级仍未改变测试划分"本身是有信息量的现象（要么 ΔR 对 Q 的梯度在 GMM 解附近近似与似然梯度共线/很小，要么内层 Adam 步数不足以移动 Q），但现有日志无法区分两者（§4）。τ 从未变化，熵项对责任度尖锐度的影响未检。
+- hybrid：`BETAS=[0.0, 0.1, 1.0]`，`TAU=1.0` 固定（τ 为变分熵项系数 `τ·q·log q`，p11）。β=1 时 `β·ΔR≈0.79`，与 `L_fit≈1.63` 同量级——**β=1 不是小正则，而是与似然项等量级的目标项**。这意味着"β 大到该量级仍未改变测试划分"本身是有信息量的现象（要么 ΔR 对 Q 的梯度在 GMM 解附近近似与似然梯度共线/很小，要么内层 Adam 步数不足以移动 Q），但现有日志无法区分两者（§4）。τ（温度）在全部已交脚本中从未变化，熵项对责任度尖锐度的影响未检。
 - soft gate：损失 `−ΔR + 10·Σ_k relu(0.1−p_k)²`（p5）。解处质量约 0.48–0.49，惩罚未激活；训练早期的惩罚梯度量级未记录。
 
 ### 2.4 hybrid 训练目标与测试时分配不一致（本包最重要的方法学问题）
@@ -233,3 +233,22 @@ GMM 基线测试 ARI 0.9584±0.0128；hybrid β∈{0, 0.1, 1.0} 测试 ARI/NMI/v
 - 因此此前 §2.4 的限定可收紧：不只是"测试时后验抹平了 β"，而是**这套交替优化在 train 上也收敛到了与 β 无关的同一个（EM）不动点**。剩余未决的机制问题不变（ΔR 对 Q logits 在该不动点附近的梯度近零、还是内层 30 步 Adam 后被 M 步拉回），须 D2 分项梯度日志回答；但"β 在此实现中改变了学到的结构"已被 JSON 否定。
 - 入选初始化逐种子×β 核对：β=0 与 β=1.0 的选择在 seed1/seed3 不同（gmm_init vs random0/random1），说明 val 选择在并列目标下近乎任意；这与 §3 的"对照不严格匹配"叠加后，任何跨 β 的细微差异都不可归因于 β 本身。
 - 仍未补交：`root_soft_learning_20seeds.json`、`gate_diagnostics.json`（结论继续停留在 PDF md 层）；symmetric 族结果（Q7）、依赖锁定（Q4）、参数选择记录（Q5）、归纳/直推主设定选择（Q6）均无新信息。Q6 已有建议默认值（归纳为主、直推为诊断，见 `00_baseline_and_discipline.md` §7），待作者确认。
+
+---
+
+## 12. 第四批材料补充审计（2026-12-24：分支 zip 上传）
+
+`paper2.zip`（提交 `c6a472b`）含 16 个 .py 文件；`hybrid_root_model.py`、`direct_q_diagnostic.py` 与先前附件逐字节一致。已解压落位 `zentropy_project/paper2/`（排除 pycache/macOS 残留）。包内无任何 results JSON，以下脚本均为"代码已审、数值未交"。此前"ε 从未变化"的表述须限定范围：**学习脚本（soft gate/hybrid/direct-Q）固定 ε=1，候选划分脚本则扫 ε∈{0.5,1,2}**。
+
+新增已审脚本：
+
+- **`multiseed_symmetric.py`（对称负对照的代码）**：20 种子 × 噪声 {0.1,0.3,0.5}，在整块生成数据上计算三种配对（correct/cross1/cross2）的 ΔR 并做配对差（correct−cross 用 z=1.96 区间，n=20 时 t₁₉ 更准，差异约 7%）。注意这仍是**候选评分**实验（用真 fine 造配对、只比 ΔR 值），不是学习实验；其结果 `multiseed_symmetric_subspace.json/md` 未交，故对称族维持"理论并列已证、实验数值未交"的状态不变。
+- **`compare_identifiable.py`**：shared 族同口径，10 种子 × 噪声 × ε{0.5,1,2}；产出 `identifiable_subspace_partitions.json/md` 未交。它与 multiseed_symmetric 合起来是 S2-B 的候选层证据对（正/负对照的评分差），但注意二者用的 ε 网格与学习脚本的 ε=1 不完全重合，引用时须注明。
+- **`compare_partitions.py`**：在已存 subspace npz（seed=100 单数据集）上比 correct/crossed/随机平衡划分，随机种子每 ε 重置为 0（跨 ε 配对比较同一组随机划分，设计良好）；md 注明未用 ΔR−H 停止规则，纪律合格。结果 `candidate_partitions.json/md` 未交。
+- **`diagnostics.py`**：easy_v1 高斯层级（非零均值族）节点诊断 + 望远镜恒等式校验（Δ_tree 与 R_root−Σ_leaf pR 逐位相等，断言阈值 1e-10）。oracle 增益表按 ε∈{0.5,1,2} 列出 Δv、Hv 与 Δv−Hv——这是**以真标签计算的诊断表**，不是停止规则（脚本没有用它做接受决策），引用时须保持该区分；与均值非零族相关，§2.2 的未中心化限定在此适用。结果 `node_diagnostics.json/md`、`oracle_gain_table.json/md` 未交。
+- **`recursive_tree_learning.py`（此前未见的完整树学习脚本）**：深度 2、方法 {recursive KMeans, recursive GMM, recursive soft gate}，在 identifiable（5 种子）/ difficulty easy·medium·hard（各 1 数据集 seed=100、单次划分 seed=0）/ symmetric（3 种子）三组数据上运行。接受规则为 val_select 置换分数 >0 且 mass_min ≥0.05（注意与根脚本的 P_MIN=0.1 不一致，脚本间阈值漂移须统一或逐脚本声明）；子节点在根 argmax 的 ≥30 样本子集上训练，预测用软乘积传播；软门控候选 5 初始化按 val_select 分数选。md 对 symmetric 组诚实注明"粗 ARI 对某一种约定配对不预期唯一可恢复"。结果 `recursive_tree_learning.json/md` 未交——这是论文二从"根节点实验"走向完整树主张所缺的关键数值。
+- **`run_baselines.py`（paper2，与 paper1 同名不同脚本）**：easy_v1 已划分数据上的 flat KMeans(K=4)、RecursiveKMeans、Ward 聚类（train 拟合后以质心指派 val/test——Ward 本身无 inductive 规则，质心指派是该脚本的近似，行文须注明），标签映射只用 train。结果 `baseline_train_test.json/md` 未交。
+- **`difficulty_baselines.py`**：RecursiveKMeans 在 easy/medium/hard 三个 seed=100 数据集上的单次评测（脚本内以随机种子 0 重新划分 60/20/20）。结果未交。
+- **`make_hier_split.py` / `make_subspace_data.py`**：生成-/落盘已存 npz 数据的脚本（seed 0/100），无独立方法学问题；两个 npz 族ical 的生成路径在此闭合（在线生成 vs 落盘文件两条路径参数一致：shared 噪声 {0.1,0.3,0.5}、symmetric 噪声 {0.1,0.3,0.5}）。
+
+**仍缺论文二结果文件清单**（代码已齐、数值未交）：`multiseed_symmetric_subspace`、`identifiable_subspace_partitions`、`candidate_partitions`、`node_diagnostics`、`oracle_gain_table`、`recursive_tree_learning`、`baseline_train_test`、`difficulty_baselines`，以及此前已列的 `root_soft_learning_20seeds`、`gate_diagnostics` 两份 JSON；另缺 `shared/coding_rate.py` 独立文件、依赖锁定（Q4）、参数选择记录（Q5）。冻结结论表（基线 §6）不变：对称族仍为理论负对照，补齐上述数值前不得升级表述。

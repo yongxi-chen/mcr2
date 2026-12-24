@@ -1,0 +1,865 @@
+{
+  "project_root": "/Users/christina/\u535a\u58eb(\u4e0a\u6d77\u5927\u5b66)/\u8bfe\u9898/\u8bba\u6587\u4e00/zentropy_project",
+  "versions": {
+    "easy_v1": {
+      "description": "4 leaf clusters x 500, 8-D, two-level hierarchy",
+      "seed": 0,
+      "generator_params": {
+        "mean_scale": 1.4,
+        "var0": 0.4,
+        "var1": 0.25
+      },
+      "paper1_windows": "3 tasks (prob, cov, both), 600 windows x 100 obs, window-level stratified split 360/120/120",
+      "note": "archived first-round easy data; not overwritten"
+    },
+    "corr_v1": {
+      "description": "correlation-swap window tasks",
+      "seed": 100,
+      "configs": [
+        "prob_new",
+        "corr_rho0.2",
+        "corr_rho0.4",
+        "corr_rho0.6",
+        "corr_rho0.6_w30",
+        "corr_rho0.6_w50"
+      ],
+      "split": "360/120/120 window-level stratified"
+    },
+    "control_v1": {
+      "description": "prob_corner, corr_sign_rho0.6, null",
+      "seed": 101,
+      "split": "360/120/120 window-level stratified"
+    },
+    "difficulty": {
+      "description": "parameterized hierarchy difficulty versions (seed 100)",
+      "params": {
+        "easy": {
+          "mean_scale": 1.4,
+          "var0": 0.4,
+          "var1": 0.25
+        },
+        "medium": {
+          "mean_scale": 1.0,
+          "var0": 0.6,
+          "var1": 0.35
+        },
+        "hard": {
+          "mean_scale": 1.0,
+          "var0": 1.0,
+          "var1": 0.6
+        }
+      }
+    },
+    "subspace": {
+      "symmetric_8d": "orthogonal 2-D subspaces, n=500/leaf, seed 100, noise 0.1/0.3/0.5",
+      "identifiable_6d": "shared 2-D subspaces A1=(e1,e2), A2=(e1,e3), B1=(e4,e5), B2=(e4,e6), seed 100, noise 0.1/0.3/0.5"
+    }
+  },
+  "split_policy": {
+    "paper1_windows": "split by whole independent synthetic windows; no window overlaps train/val/test; scaler fit on train only",
+    "paper2_hier": "60/20/20 stratified by fine class (1200/400/400); train-only fit, train-fitted label mapping fixed for test"
+  },
+  "standardization": {
+    "paper1_classifier": "StandardScaler fit on training windows only",
+    "paper1_GMM": "raw observations (no observation standardization)",
+    "paper2_clustering": "raw features"
+  },
+  "data_files": {
+    "data/synthetic/control_v1/paper1_windows_corr_sign_rho0.6.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/control_v1/paper1_windows_null.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/control_v1/paper1_windows_prob_corner.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/corr_v1/paper1_windows_corr_rho0.2.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/corr_v1/paper1_windows_corr_rho0.4.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/corr_v1/paper1_windows_corr_rho0.6.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/corr_v1/paper1_windows_corr_rho0.6_w30.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          30,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          30
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/corr_v1/paper1_windows_corr_rho0.6_w50.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          50,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          50
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/corr_v1/paper1_windows_prob_new.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "task",
+        "rho",
+        "window_len",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ],
+        "task": [],
+        "rho": [],
+        "window_len": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/difficulty/easy_hier_4cluster_8d.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "fine_names",
+        "coarse_names",
+        "mean_scale",
+        "var0",
+        "var1",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          8
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "fine_names": [
+          4
+        ],
+        "coarse_names": [
+          2
+        ],
+        "mean_scale": [],
+        "var0": [],
+        "var1": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/difficulty/hard_hier_4cluster_8d.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "fine_names",
+        "coarse_names",
+        "mean_scale",
+        "var0",
+        "var1",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          8
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "fine_names": [
+          4
+        ],
+        "coarse_names": [
+          2
+        ],
+        "mean_scale": [],
+        "var0": [],
+        "var1": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/difficulty/medium_hier_4cluster_8d.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "fine_names",
+        "coarse_names",
+        "mean_scale",
+        "var0",
+        "var1",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          8
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "fine_names": [
+          4
+        ],
+        "coarse_names": [
+          2
+        ],
+        "mean_scale": [],
+        "var0": [],
+        "var1": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/easy_v1/hier_4cluster_8d.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "fine_names",
+        "coarse_names"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          8
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "fine_names": [
+          4
+        ],
+        "coarse_names": [
+          2
+        ]
+      }
+    },
+    "data/synthetic/easy_v1/hier_4cluster_8d_split.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "train_idx",
+        "val_idx",
+        "test_idx",
+        "fine_names",
+        "coarse_names"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          8
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "train_idx": [
+          1200
+        ],
+        "val_idx": [
+          400
+        ],
+        "test_idx": [
+          400
+        ],
+        "fine_names": [
+          4
+        ],
+        "coarse_names": [
+          2
+        ]
+      }
+    },
+    "data/synthetic/easy_v1/paper1_windows_both.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ]
+      }
+    },
+    "data/synthetic/easy_v1/paper1_windows_cov.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ]
+      }
+    },
+    "data/synthetic/easy_v1/paper1_windows_prob.npz": {
+      "keys": [
+        "X",
+        "y",
+        "obs_comp",
+        "train_idx",
+        "val_idx",
+        "test_idx"
+      ],
+      "shapes": {
+        "X": [
+          600,
+          100,
+          8
+        ],
+        "y": [
+          600
+        ],
+        "obs_comp": [
+          600,
+          100
+        ],
+        "train_idx": [
+          360
+        ],
+        "val_idx": [
+          120
+        ],
+        "test_idx": [
+          120
+        ]
+      }
+    },
+    "data/synthetic/subspace/hier_subspace_8d_noise0.1.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "noise",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          8
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "noise": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/subspace/hier_subspace_8d_noise0.3.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "noise",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          8
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "noise": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/subspace/hier_subspace_8d_noise0.5.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "noise",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          8
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "noise": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/subspace/identifiable_subspace_6d_noise0.1.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "noise",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          6
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "noise": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/subspace/identifiable_subspace_6d_noise0.3.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "noise",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          6
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "noise": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/subspace/identifiable_subspace_6d_noise0.5.npz": {
+      "keys": [
+        "X",
+        "coarse",
+        "fine",
+        "noise",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          2000,
+          6
+        ],
+        "coarse": [
+          2000
+        ],
+        "fine": [
+          2000
+        ],
+        "noise": [],
+        "seed": []
+      }
+    },
+    "data/synthetic/subspace/two_lines_2d.npz": {
+      "keys": [
+        "X",
+        "y",
+        "noise",
+        "seed"
+      ],
+      "shapes": {
+        "X": [
+          1000,
+          2
+        ],
+        "y": [
+          1000
+        ],
+        "noise": [],
+        "seed": []
+      }
+    }
+  }
+}

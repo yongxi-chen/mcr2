@@ -142,3 +142,19 @@ $$\log\det(I+cM)=\log\det(I+c\Sigma)+\log\!\big(1+c\,\mu^\top(I+c\Sigma)^{-1}\mu
 - §6 代码/数学层第 2 条补充：F5/Z 列的信息冗余不排除有限样本正则效应（见 §3.1 注记），经验比较须逐任务报告。
 - §6 待检验层第 5 条更新：Version B **代码**已审（训练窗拟合属实，§7.1），缺的是其结果数值与责任度漂移诊断数值（§7.2）；high-dim 的 fallback/存储口径已由脚本定义销账（§7.3），但其分类信号的机制（总体差 vs 差异偏差）待逐状态特征表核实。
 - §6 结果层第 4 条限定：t 区间结论以脚本口径为准仍成立，但 lw/oas 在 n≥50 的增益在机制核实前只能陈述为"该流水线下测试 ACC 更高"，不能归因为"更准地估计了总体编码率"。
+
+## 8. 第四批材料补充审计（2026-12-24：分支 zip 上传 `paper1.zip`/`paper2.zip`）
+
+用户将两个 zip 推送到本分支根目录（提交 `c6a472b`）。包内仅含 `paper1/`、`paper2/` 代码目录的 .py 文件与 `__pycache__`/`.DS_Store`/`__MACOSX` 残留，无 results、无 shared/、无 data_manifest。已将 .py 解压落位到 `zentropy_project/paper1|paper2/`（排除 pycache 与 macOS 残留），并把此前附件中的 `shared/generate_data.py`、`shared/metrics.py`、`data_manifest.json` 及三份结果 JSON 归入对应目录。**仍缺 `shared/coding_rate.py` 的独立文件**（仅有 PDF 逐字文本）。
+
+与此前附件哈希比对：`extract_features.py`、`run_baselines.py`、`high_dim_go_no_go.py` 与附件逐字节一致，无版本漂移。
+
+新增已审脚本（结果 JSON/MD 均不在包内，状态为"代码已审、数值未交"）：
+
+- **`run_multiseed.py`**：10 数据种子（100–109）× 5 配置（prob_new/corr/corr_sign/prob_corner/null），Version A/B 双版本、全部 13 个特征组、逐种子 test ACC/F1 落盘（mean±std 汇总，值数组保留）。GMM 与分类器种子固定为 0（只变数据种子），划分种子 = 数据种子 %100。产出 `multiseed_summary.json/md`——**未交**。这是论文一最关键的缺失结果（null 配置可查假阳性、corr_sign 配置可查 §7.2 的漂移问题在下游的表现）。
+- **`run_k_selection.py`**：K=1..6 的 GMM 在训练观测上拟合，比较 BIC（在 train 上计）、val 平均对数似然、val 池化观测的 ΔR 与 ΔR−H；脚本 caveats 自述"池化观测未建模窗内依赖、ΔR−H 只是候选非已证规则"，纪律合格。注意两处口径漂移：此处 `reg_covar=1e-5, n_init=2, max_iter=300` 与 Version B 的 `1e-6, n_init=5`（默认 max_iter）不一致，跨脚本比较时须注明。另 ΔR 随 K 增大有单调上升的结构性倾向（更细划分的加权子速率不增、ΔR 不减），若结果显示 ΔR 规则总选 K=6，不构成意外、也不构成对 ΔR 的证伪——是该准则的已知性质，论文引用 k 选择结果时须讨论。产出 `k_selection.json/md`——**未交**。
+- **`sample_size_curves.py`**：corr 与 corr_sign 两任务、5 种子（200–204）、窗长嵌套前缀 n∈{20,50,100,200,500}，A/B 双版本分类 + 对总体真值的估计误差（p/R/pR 的 RMSE 与 bias）。B 版的 GMM 组分对齐（`align_gmm_to_true`）只用**训练**观测的 Hungarian 匹配，结果仅用于估计误差对齐、不进分类器输入（特征的列序由分类器在 train 上学习），无标签泄漏。产出 `sample_size_curves.json/md`——**未交**。注意该脚本的估计误差同样把池化 bias 与方差混在一起报告，与 high-dim 的讨论（§7.3）同理，解读时须分开。
+- **`diagnose_corr_sign.py`**：直接对比中心化/未中心化速率的总体值与逐窗经验值（用 true 组分标签，全窗诊断），正是为了回答"为何未中心化 leaf rate 能测 corr_sign"。脚本设计与 §3.2 的公式论证一致。产出 `corr_sign_diagnostics.json/md`——**未交**。
+- **`run_experiments.py`（paper1）**：仅串联 easy+corr 数据生成与 `run_baselines`；control 数据须先手动跑 `make_control_windows.py`（run_baselines 本身会扫描三个组目录）。流程上的小不一致，记录在案。
+
+至此论文一代码侧缺口只剩三项：`shared/coding_rate.py` 独立文件、上述全部结果数值、multiseed 之外的重复维度设置说明（如有）。代码协议层面的审计已覆盖论文一全部已交脚本。
