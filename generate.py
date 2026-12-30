@@ -32,11 +32,13 @@ def gen_testloss(args):
     testloader = DataLoader(testset, batch_size=params['bs'], shuffle=False, num_workers=4)
     
     # save loss
-    criterion = MaximalCodingRateReduction(gam1=params['gam1'], gam2=params['gam2'], eps=params['eps'])
+    device = utils.get_device()
+    criterion = MaximalCodingRateReduction(gam1=params['gam1'], gam2=params['gam2'],
+                                           eps=params['eps'], device=device)
     for epoch, ckpt_path in enumerate(ckpt_paths):
-        net, epoch = tf.load_checkpoint(args.model_dir, epoch=epoch, eval_=True)
+        net, epoch = tf.load_checkpoint(args.model_dir, epoch=epoch, eval_=True, device=device)
         for step, (batch_imgs, batch_lbls) in enumerate(testloader):
-            features = net(batch_imgs.cuda())
+            features = net(batch_imgs.to(device))
             loss, loss_empi, loss_theo = criterion(features, batch_lbls, 
                                             num_classes=len(testset.num_classes))
             utils.save_state(args.model_dir, epoch, step, loss.item(), 
@@ -54,21 +56,24 @@ def gen_training_accuracy(args):
     # csv
     headers = ["epoch", "acc_train", "acc_test"]
     csv_path = utils.create_csv(args.model_dir, 'accuracy.csv', headers)
+    device = utils.get_device()
 
     for epoch, ckpt_paths in enumerate(ckpt_paths):
         if epoch % 5 != 0:
             continue
-        net, epoch = tf.load_checkpoint(args.model_dir, epoch=epoch, eval_=True)
+        net, epoch = tf.load_checkpoint(args.model_dir, epoch=epoch, eval_=True, device=device)
         # load data
         train_transforms = tf.load_transforms('test')
         trainset = tf.load_trainset(params['data'], train_transforms, train=True)
         trainloader = DataLoader(trainset, batch_size=500, num_workers=4)
-        train_features, train_labels = tf.get_features(net, trainloader, verbose=False)
+        train_features, train_labels = tf.get_features(net, trainloader, verbose=False,
+                                                       device=device)
 
         test_transforms = tf.load_transforms('test')
         testset = tf.load_trainset(params['data'], test_transforms, train=False)
         testloader = DataLoader(testset, batch_size=500, num_workers=4)
-        test_features, test_labels = tf.get_features(net, testloader, verbose=False)
+        test_features, test_labels = tf.get_features(net, testloader, verbose=False,
+                                                     device=device)
 
         acc_train, acc_test = svm(args, train_features, train_labels, test_features, test_labels)
         utils.save_state(args.model_dir, epoch, acc_train, acc_test, filename='accuracy.csv')

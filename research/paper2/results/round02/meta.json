@@ -1,0 +1,38 @@
+{
+  "args": {
+    "eps": 0.5,
+    "seeds": [
+      0,
+      1
+    ],
+    "out": "/home/user/mcr2/research/paper2/results/round02"
+  },
+  "base": {
+    "n_samples": 2000,
+    "dim": 32,
+    "noise": 0.1,
+    "overlap": 0.0
+  },
+  "sweeps": {
+    "noise": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "dim": [
+      16,
+      32,
+      64
+    ],
+    "overlap": [
+      0.0,
+      0.5,
+      0.9
+    ],
+    "n_samples": [
+      500,
+      2000,
+      8000
+    ]
+  }
+}

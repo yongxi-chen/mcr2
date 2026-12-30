@@ -156,6 +156,18 @@ $ python3 train_selfsup.py --arch resnet18ctrl --data cifar100 --fd 128 --epo 10
 $ python3 train_selfsup.py --arch resnet18stl --data stl10 --fd 128 --epo 100 --bs 1000 --eps 0.5 --gam1 20 --gam2 0.05 --lr 0.1 --aug 50 --transform stl10
 ```
 
+## Reproduction (CPU-only sandbox)
+[`REPRODUCTION.md`](./REPRODUCTION.md) documents a reproduction of the supervised
+label-corruption experiment (Table 1) that was carried out on a **GPU-less** machine:
+the code was made device-agnostic (`--device`, CPU fallback everywhere), a
+cross-entropy baseline was added (`train_sup.py --loss ce`), deterministic subsampling
+of the trainset (`--train_size`) and a feature cache for the evaluation were added,
+and the four runs `{MCR², CE} × {0 %, 50 %} corrupted labels` were trained and
+evaluated with the readouts of `evaluate.py` (`experiments/run_grid.sh`,
+`experiments/eval_repro.py`, `experiments/plot_repro.py`).  Results, the measured
+compute budget and the exact GPU commands for the full protocol are in
+[`REPRODUCTION.md`](./REPRODUCTION.md) and [`results/RESULTS.md`](./results/RESULTS.md).
+
 ## Reference
 For technical details and full experimental results, please check [the paper](https://arxiv.org/abs/2006.08558). If you have used our work in your own, please consider citing: 
 

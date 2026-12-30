@@ -8,16 +8,17 @@ from itertools import combinations
 
 
 class MaximalCodingRateReduction(torch.nn.Module):
-    def __init__(self, gam1=1.0, gam2=1.0, eps=0.01):
+    def __init__(self, gam1=1.0, gam2=1.0, eps=0.01, device=None):
         super(MaximalCodingRateReduction, self).__init__()
         self.gam1 = gam1
         self.gam2 = gam2
         self.eps = eps
+        self.device = utils.get_device(device)
 
     def compute_discrimn_loss_empirical(self, W):
         """Empirical Discriminative Loss."""
         p, m = W.shape
-        I = torch.eye(p).cuda()
+        I = torch.eye(p, device=self.device)
         scalar = p / (m * self.eps)
         logdet = torch.logdet(I + self.gam1 * scalar * W.matmul(W.T))
         return logdet / 2.
@@ -26,7 +27,7 @@ class MaximalCodingRateReduction(torch.nn.Module):
         """Empirical Compressive Loss."""
         p, m = W.shape
         k, _, _ = Pi.shape
-        I = torch.eye(p).cuda()
+        I = torch.eye(p, device=self.device)
         compress_loss = 0.
         for j in range(k):
             trPi = torch.trace(Pi[j]) + 1e-8
@@ -38,7 +39,7 @@ class MaximalCodingRateReduction(torch.nn.Module):
     def compute_discrimn_loss_theoretical(self, W):
         """Theoretical Discriminative Loss."""
         p, m = W.shape
-        I = torch.eye(p).cuda()
+        I = torch.eye(p, device=self.device)
         scalar = p / (m * self.eps)
         logdet = torch.logdet(I + scalar * W.matmul(W.T))
         return logdet / 2.
@@ -47,7 +48,7 @@ class MaximalCodingRateReduction(torch.nn.Module):
         """Theoretical Compressive Loss."""
         p, m = W.shape
         k, _, _ = Pi.shape
-        I = torch.eye(p).cuda()
+        I = torch.eye(p, device=self.device)
         compress_loss = 0.
         for j in range(k):
             trPi = torch.trace(Pi[j]) + 1e-8
@@ -61,7 +62,7 @@ class MaximalCodingRateReduction(torch.nn.Module):
             num_classes = Y.max() + 1
         W = X.T
         Pi = tf.label_to_membership(Y.numpy(), num_classes)
-        Pi = torch.tensor(Pi, dtype=torch.float32).cuda()
+        Pi = torch.tensor(Pi, dtype=torch.float32, device=self.device)
 
         discrimn_loss_empi = self.compute_discrimn_loss_empirical(W)
         compress_loss_empi = self.compute_compress_loss_empirical(W, Pi)

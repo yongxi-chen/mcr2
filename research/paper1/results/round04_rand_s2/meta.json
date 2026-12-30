@@ -1,0 +1,13 @@
+{
+  "seed": 2,
+  "n_segments": 1600,
+  "seg_len": 16,
+  "n_modes": 5,
+  "dim": 6,
+  "feat_dim": 32,
+  "eps": 0.5,
+  "mcr_eps": 0.5,
+  "epochs": 0,
+  "random_encoder": true,
+  "out": "research/paper1/results/round04_rand_s2"
+}

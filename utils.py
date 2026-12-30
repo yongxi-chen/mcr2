@@ -5,6 +5,26 @@ import numpy as np
 import torch
 
 
+def get_device(device=None):
+    """Return the torch device to run on.
+
+    The original code base assumes a CUDA GPU (``.cuda()`` everywhere).  This helper
+    keeps the scripts usable on machines without a GPU while preserving the CUDA
+    behaviour when one is available.
+
+    Parameters:
+        device (str or torch.device or None): explicit device; when None the device
+            is auto-detected (``cuda`` if available, else ``cpu``).
+
+    Returns:
+        device (torch.device)
+
+    """
+    if device is None:
+        device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    return torch.device(device)
+
+
 def sort_dataset(data, labels, num_classes=10, stack=False):
     """Sort dataset based on classes.
     

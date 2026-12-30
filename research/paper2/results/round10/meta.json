@@ -1,0 +1,40 @@
+{
+  "args": {
+    "eps": 0.5,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "overlaps": [
+      0.0,
+      0.4
+    ],
+    "noise": 0.15,
+    "dim": 48,
+    "n_samples": 3000,
+    "max_depth": 3,
+    "max_children": 4,
+    "coarse": [
+      3,
+      3,
+      2
+    ],
+    "equal_rank": 4,
+    "normalize": true,
+    "out": "research/paper2/results/round10"
+  },
+  "k_grid": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}

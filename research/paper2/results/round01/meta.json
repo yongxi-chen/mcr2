@@ -1,0 +1,38 @@
+{
+  "args": {
+    "n_samples": 2000,
+    "dim": 32,
+    "noise": 0.1,
+    "overlap": 0.0,
+    "seed": 0,
+    "eps": 0.5,
+    "out": "/home/user/mcr2/research/paper2/results/round01"
+  },
+  "truth_criteria": {
+    "S_total": 15.66878077345645,
+    "S_path": 1.7917584695608888,
+    "S_resid": 13.877022303895561,
+    "bic": -53377.68858599088,
+    "logL": 39481.16313240476,
+    "n_leaves": 6,
+    "depth": 2,
+    "branching": [
+      2,
+      2,
+      2,
+      3
+    ]
+  },
+  "truth_metrics": {
+    "leaf_ari": 1.0,
+    "leaf_acc": 1.0,
+    "leaf_nmi": 1.0,
+    "par_ari": 1.0,
+    "par_acc": 1.0,
+    "par_nmi": 1.0,
+    "parent_recovery": 1.0,
+    "tree_depth": 2,
+    "tree_branching": "[2, 2, 2, 3]"
+  },
+  "n_candidates": 15
+}

@@ -1,0 +1,31 @@
+{
+  "args": {
+    "eps": 0.5,
+    "seeds": [
+      0,
+      1
+    ],
+    "overlaps": [
+      0.0,
+      0.5
+    ],
+    "noise": 0.1,
+    "dim": 32,
+    "n_samples": 2000,
+    "rounds": 3,
+    "steps": 60,
+    "lr": 0.01,
+    "d_out": 32,
+    "max_depth": 2,
+    "max_children": 4,
+    "out": "/home/user/mcr2/research/paper2/results/round04"
+  },
+  "methods": [
+    "raw_rate",
+    "mcr2_rate",
+    "mcr2_nll",
+    "random_proj",
+    "mcr2_oracle",
+    "mcr2_oracle_lowlr"
+  ]
+}

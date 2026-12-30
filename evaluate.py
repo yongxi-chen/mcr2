@@ -4,6 +4,7 @@ from tqdm import tqdm
 
 
 import numpy as np
+import torch
 from torch.utils.data import DataLoader
 from sklearn.svm import LinearSVC
 from sklearn.decomposition import PCA
@@ -76,6 +77,7 @@ def nearsub(args, train_features, train_labels, test_features, test_labels):
     print('SVD: {}'.format(acc_svd))
     return acc_svd
 
+
 def kmeans(args, train_features, train_labels):
     """Perform KMeans clustering. 
     
@@ -84,6 +86,7 @@ def kmeans(args, train_features, train_labels):
 
     """
     return cluster.kmeans(args, train_features, train_labels)
+
 
 def ensc(args, train_features, train_labels):
     """Perform Elastic Net Subspace Clustering.
@@ -95,6 +98,15 @@ def ensc(args, train_features, train_labels):
     """
     return cluster.ensc(args, train_features, train_labels)
 
+
+def load_head(model_dir, epoch, fd, num_classes, device):
+    """Load the linear head saved by `train_sup.py --loss ce` (if any)."""
+    path = os.path.join(model_dir, 'checkpoints', 'head-epoch{}.pt'.format(epoch))
+    if not os.path.exists(path):
+        return None
+    head = torch.nn.Linear(fd, num_classes).to(device)
+    head.load_state_dict(torch.load(path, map_location=device))
+    return head.eval()
 
 
 if __name__ == '__main__':
@@ -116,35 +128,96 @@ if __name__ == '__main__':
     parser.add_argument('--n_comp', type=int, default=30, help='number of components for PCA (default: 30)')
     parser.add_argument('--save', action='store_true', help='save labels')
     parser.add_argument('--data_dir', default='./data/', help='path to dataset')
+    # --- additions ---------------------------------------------------------
+    parser.add_argument('--device', type=str, default=None,
+                        help='device used for feature extraction (default: auto)')
+    parser.add_argument('--num_threads', type=int, default=None,
+                        help='number of intra-op CPU threads (default: torch default)')
+    parser.add_argument('--train_size', type=int, default=None,
+                        help='use the same subsample of the trainset as during '
+                             'training (default: read from params.json)')
+    parser.add_argument('--test_size', type=int, default=0,
+                        help='evaluate on a subset of the testset (default: 0 = all)')
+    parser.add_argument('--bs', type=int, default=200, help='batch size for feature extraction')
+    parser.add_argument('--clean_readout', action='store_true',
+                        help='use the *clean* training labels for the readout '
+                             '(diagnostic: how much of the true class structure is '
+                             'recovered by the features, independent of the noise)')
+    parser.add_argument('--channels_last', action='store_true',
+                        help='use channels_last memory format for feature extraction')
+    parser.add_argument('--reuse_features', action='store_true',
+                        help='reuse the features cached by a previous run of this '
+                             'script on the same checkpoint (same train/test size)')
     args = parser.parse_args()
+
+    if args.num_threads is not None:
+        torch.set_num_threads(args.num_threads)
+    device = utils.get_device(args.device)
 
     ## load model
     params = utils.load_params(args.model_dir)
-    net, epoch = tf.load_checkpoint(args.model_dir, args.epoch, eval_=True)
-    net = net.cuda().eval()
-    
+    net, epoch = tf.load_checkpoint(args.model_dir, args.epoch, eval_=True, device=device)
+    if args.channels_last:
+        net = net.to(memory_format=torch.channels_last)
+    fd = params['fd']
+    subset_seed = params.get('subset_seed', 0)
+
     # get train features and labels
     train_transforms = tf.load_transforms('test')
     trainset = tf.load_trainset(params['data'], train_transforms, train=True, path=args.data_dir)
+    clean_targets = np.asarray(trainset.targets).copy()  # kept for the diagnostic readout
     if 'lcr' in params.keys(): # supervised corruption case
         trainset = tf.corrupt_labels(params['corrupt'])(trainset, params['lcr'], params['lcs'])
+    train_size = params.get('train_size', 0) if args.train_size is None else args.train_size
+    indices = tf.subset_indices(len(trainset), train_size, subset_seed)
+    trainset = tf.subset_dataset(trainset, train_size, subset_seed)
     new_labels = trainset.targets
-    trainloader = DataLoader(trainset, batch_size=200)
-    train_features, train_labels = tf.get_features(net, trainloader)
+    num_classes = trainset.num_classes
+    if args.clean_readout:
+        readout_labels = torch.as_tensor(clean_targets[indices]).long()
+        print('[clean readout] the readout uses the uncorrupted training labels')
+    else:
+        readout_labels = new_labels
+    feat_dir = os.path.join(args.model_dir, 'features')
+    os.makedirs(feat_dir, exist_ok=True)
+    cache_key = 'epoch{}_tr{}_te{}_seed{}'.format(epoch, len(trainset), args.test_size,
+                                                  subset_seed)
+    train_cache = os.path.join(feat_dir, cache_key + '_train.pt')
+    test_cache = os.path.join(feat_dir, cache_key + '_test.pt')
+    if args.reuse_features and os.path.exists(train_cache) and os.path.exists(test_cache):
+        print('reusing cached features:', cache_key)
+        train_features, train_labels = torch.load(train_cache)
+        test_features, test_labels = torch.load(test_cache)
+    else:
+        trainloader = DataLoader(trainset, batch_size=args.bs, num_workers=2)
+        train_features, train_labels = tf.get_features(net, trainloader, device=device)
+        torch.save((train_features, train_labels), train_cache)
 
-    # get test features and labels
-    test_transforms = tf.load_transforms('test')
-    testset = tf.load_trainset(params['data'], test_transforms, train=False)
-    testloader = DataLoader(testset, batch_size=200)
-    test_features, test_labels = tf.get_features(net, testloader)
+        # get test features and labels
+        test_transforms = tf.load_transforms('test')
+        testset = tf.load_trainset(params['data'], test_transforms, train=False,
+                                   path=args.data_dir)
+        testset = tf.subset_dataset(testset, args.test_size, subset_seed)
+        testloader = DataLoader(testset, batch_size=args.bs, num_workers=2)
+        test_features, test_labels = tf.get_features(net, testloader, device=device)
+        torch.save((test_features, test_labels), test_cache)
+
+    # cross-entropy baseline: test accuracy of the linear head trained with CE
+    if params.get('loss', 'mcr2') == 'ce':
+        head = load_head(args.model_dir, epoch, fd, num_classes, device)
+        if head is not None:
+            with torch.no_grad():
+                pred = (params.get('head_scale', 1.0) * head(test_features)).argmax(dim=1)
+            print('CE head test accuracy: {}'.format(
+                utils.compute_accuracy(pred.numpy(), test_labels.numpy())))
 
     if args.svm:
-        svm(args, train_features, train_labels, test_features, test_labels)
+        svm(args, train_features, readout_labels, test_features, test_labels)
     if args.knn:
-        knn(args, train_features, train_labels, test_features, test_labels)
+        knn(args, train_features, readout_labels, test_features, test_labels)
     if args.nearsub:
-        nearsub(args, train_features, train_labels, test_features, test_labels)
+        nearsub(args, train_features, readout_labels, test_features, test_labels)
     if args.kmeans:
-        kmeans(args, train_features, train_labels)
+        kmeans(args, train_features, readout_labels)
     if args.ensc:
-        ensc(args, train_features, train_labels)
+        ensc(args, train_features, readout_labels)

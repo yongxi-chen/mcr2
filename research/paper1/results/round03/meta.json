@@ -1,0 +1,24 @@
+{
+  "args": {
+    "eps": 0.5,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "variants": [
+      "dim",
+      "orientation",
+      "scale"
+    ],
+    "seg_lens": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "noise": 0.1,
+    "n_modes": 5,
+    "out": "/home/user/mcr2/research/paper1/results/round03"
+  }
+}

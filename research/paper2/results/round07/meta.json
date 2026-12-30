@@ -1,0 +1,33 @@
+{
+  "args": {
+    "eps": 0.5,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "overlaps": [
+      0.0,
+      0.5
+    ],
+    "noise": 0.1,
+    "dim": 32,
+    "n_samples": 2000,
+    "max_depth": 2,
+    "max_children": 4,
+    "equal_rank": 3,
+    "normalize": true,
+    "out": "research/paper2/results/round07"
+  },
+  "k_grid": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}

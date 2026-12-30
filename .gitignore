@@ -182,3 +182,14 @@ tags
 ./saved_models/*
 ./data/
 ./saved_models/
+
+# reproduction artefacts (local only)
+.venv/
+logs/
+__pycache__/
+data/
+saved_models/
+results/features/
+external/
+__pycache__/
+*.pyc

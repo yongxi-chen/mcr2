@@ -2,6 +2,7 @@ import argparse
 import os
 
 import numpy as np
+import torch
 import torch.optim as optim
 import torch.optim.lr_scheduler as lr_scheduler
 
@@ -52,7 +53,24 @@ parser.add_argument('--save_dir', type=str, default='./saved_models/',
                     help='base directory for saving PyTorch model. (default: ./saved_models/)')
 parser.add_argument('--data_dir', type=str, default='./data/',
                     help='base directory for saving PyTorch model. (default: ./data/)')
+# --- additions (see README "Reproduction" section) -------------------------
+parser.add_argument('--device', type=str, default=None,
+                    help='device to train on, e.g. cuda:0 or cpu '
+                         '(default: auto-detect, CUDA when available)')
+parser.add_argument('--num_threads', type=int, default=None,
+                    help='number of intra-op CPU threads (default: torch default)')
+parser.add_argument('--train_size', type=int, default=0,
+                    help='train on a deterministic subset of the trainset '
+                         '(default: 0 = use all the samples)')
+parser.add_argument('--subset_seed', type=int, default=0,
+                    help='seed used for `--train_size` subsampling (default: 0)')
+parser.add_argument('--channels_last', action='store_true',
+                    help='use channels_last memory format (faster convs on CPU)')
 args = parser.parse_args()
+
+device = utils.get_device(args.device)
+if args.num_threads is not None:
+    torch.set_num_threads(args.num_threads)
 
 
 ## Pipelines Setup
@@ -64,19 +82,23 @@ utils.init_pipeline(model_dir)
 
 ## Prepare for Training
 if args.pretrain_dir is not None:
-    net, _ = tf.load_checkpoint(args.pretrain_dir, args.pretrain_epo)
+    net, _ = tf.load_checkpoint(args.pretrain_dir, args.pretrain_epo, device=device)
     utils.update_params(model_dir, args.pretrain_dir)  
 else:
-    net = tf.load_architectures(args.arch, args.fd)
+    net = tf.load_architectures(args.arch, args.fd, device=device)
+if args.channels_last:
+    net = net.to(memory_format=torch.channels_last)
 transforms = tf.load_transforms(args.transform)
 trainset = tf.load_trainset(args.data, path=args.data_dir)
+trainset = tf.subset_dataset(trainset, args.train_size, args.subset_seed)
 trainloader = AugmentLoader(trainset,
                             transforms=transforms,
                             sampler=args.sampler,
                             batch_size=args.bs,
                             num_aug=args.aug)
 
-criterion = MaximalCodingRateReduction(gam1=args.gam1, gam2=args.gam2, eps=args.eps)
+criterion = MaximalCodingRateReduction(gam1=args.gam1, gam2=args.gam2, eps=args.eps,
+                                       device=device)
 optimizer = optim.SGD(net.parameters(), lr=args.lr, momentum=args.mom, weight_decay=args.wd)
 scheduler = lr_scheduler.MultiStepLR(optimizer, [30, 60], gamma=0.1)
 utils.save_params(model_dir, vars(args))
@@ -84,7 +106,10 @@ utils.save_params(model_dir, vars(args))
 ## Training
 for epoch in range(args.epo):
     for step, (batch_imgs, _, batch_idx) in enumerate(trainloader):
-        batch_features = net(batch_imgs.cuda())
+        batch_imgs = batch_imgs.to(device)
+        if args.channels_last:
+            batch_imgs = batch_imgs.to(memory_format=torch.channels_last)
+        batch_features = net(batch_imgs)
         loss, loss_empi, loss_theo = criterion(batch_features, batch_idx)
         optimizer.zero_grad()
         loss.backward()

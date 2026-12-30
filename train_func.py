@@ -13,12 +13,14 @@ from cluster import ElasticNetSubspaceClustering, clustering_accuracy
 import utils
 
 
-def load_architectures(name, dim):
+def load_architectures(name, dim, device=None):
     """Returns a network architecture.
     
     Parameters:
         name (str): name of the architecture
         dim (int): feature dimension of vector presentation
+        device (str or torch.device or None): device to place the network on.
+            Defaults to `utils.get_device()` (CUDA when available, else CPU).
     
     Returns:
         net (torch.nn.Module)
@@ -54,7 +56,7 @@ def load_architectures(name, dim):
         net = ResNet10MNIST(dim)
     else:
         raise NameError("{} not found in architectures.".format(name))
-    net = torch.nn.DataParallel(net).cuda()
+    net = torch.nn.DataParallel(net).to(utils.get_device(device))
     return net
 
 
@@ -174,7 +176,50 @@ def load_transforms(name):
     return transform
 
 
-def load_checkpoint(model_dir, epoch=None, eval_=False):
+def subset_indices(n_samples, size=0, seed=0):
+    """Indices of the deterministic subsample selected by `subset_dataset`.
+
+    Parameters:
+        n_samples (int): size of the dataset
+        size (int): number of samples to keep; 0 (or >= n_samples) keeps all
+        seed (int): seed of the sampling
+
+    Returns:
+        indices (np.ndarray): sorted indices of the selected samples
+
+    """
+    if not size or size >= n_samples:
+        return np.arange(n_samples)
+    return np.sort(np.random.RandomState(seed).choice(n_samples, size=size,
+                                                      replace=False))
+
+
+def subset_dataset(trainset, size=0, seed=0):
+    """Deterministically subsample a torchvision dataset, in place.
+
+    The experiments of the paper are extremely expensive (500 epochs of ResNet-18 on
+    CIFAR-10).  This helper allows to run the very same pipeline on a smaller slice of
+    the data; a given `(size, seed)` pair always selects the same samples, so the
+    training set used at evaluation time is identical to the one used for training.
+
+    Parameters:
+        trainset (torch.data.dataset): dataset exposing `.data` and `.targets`
+        size (int): number of samples to keep; 0 (or >= len(trainset)) keeps all
+        seed (int): seed of the sampling
+
+    Returns:
+        trainset (torch.data.dataset): the subsampled dataset
+
+    """
+    indices = subset_indices(len(trainset), size, seed)
+    if indices.size == len(trainset):
+        return trainset
+    trainset.data = trainset.data[indices]
+    trainset.targets = torch.as_tensor(np.asarray(trainset.targets)[indices]).long()
+    return trainset
+
+
+def load_checkpoint(model_dir, epoch=None, eval_=False, device=None):
     """Load checkpoint from model directory. Checkpoints should be stored in 
     `model_dir/checkpoints/model-epochX.ckpt`, where `X` is the epoch number.
     
@@ -182,6 +227,7 @@ def load_checkpoint(model_dir, epoch=None, eval_=False):
         model_dir (str): path to model directory
         epoch (int): epoch number; set to None for last available epoch
         eval_ (bool): PyTorch evaluation mode. set to True for testing
+        device (str or torch.device or None): device the network is placed on
         
     Returns:
         net (torch.nn.Module): PyTorch checkpoint at `epoch`
@@ -196,7 +242,7 @@ def load_checkpoint(model_dir, epoch=None, eval_=False):
     params = utils.load_params(model_dir)
     print('Loading checkpoint: {}'.format(ckpt_path))
     state_dict = torch.load(ckpt_path)
-    net = load_architectures(params['arch'], params['fd'])
+    net = load_architectures(params['arch'], params['fd'], device=device)
     net.load_state_dict(state_dict)
     del state_dict
     if eval_:
@@ -204,18 +250,20 @@ def load_checkpoint(model_dir, epoch=None, eval_=False):
     return net, epoch
 
     
-def get_features(net, trainloader, verbose=True):
+def get_features(net, trainloader, verbose=True, device=None):
     '''Extract all features out into one single batch. 
     
     Parameters:
         net (torch.nn.Module): get features using this model
         trainloader (torchvision.dataloader): dataloader for loading data
         verbose (bool): shows loading staus bar
+        device (str or torch.device or None): device used for feature extraction
 
     Returns:
         features (torch.tensor): with dimension (num_samples, feature_dimension)
         labels (torch.tensor): with dimension (num_samples, )
     '''
+    device = utils.get_device(device)
     features = []
     labels = []
     if verbose:
@@ -223,7 +271,7 @@ def get_features(net, trainloader, verbose=True):
     else:
         train_bar = trainloader
     for step, (batch_imgs, batch_lbls) in enumerate(train_bar):
-        batch_features = net(batch_imgs.cuda())
+        batch_features = net(batch_imgs.to(device))
         features.append(batch_features.cpu().detach())
         labels.append(batch_lbls)
     return torch.cat(features), torch.cat(labels)
