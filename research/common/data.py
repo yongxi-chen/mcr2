@@ -271,3 +271,89 @@ def switching_system_variant(n_segments=240, seg_len=64, dim=6, n_modes=5, seed=
                 mode_probs=np.vstack([prof, prof]), variant=variant, r_low=r_low,
                 r_high=r_high, scale=scale)
     return X, y_state, y_mode, meta
+
+
+def taxonomy_subspaces(n_samples=2000, dim=32, coarse=(2, 3, 5), ranks=(3,), noise=0.1,
+                       seed=0, parent_sep=4.0, leaf_shift=1.0, equal_rank=3, leaf_scale=1.0):
+    """Two-level taxonomy: coarse groups separated in *location*, leaves in *orientation*.
+
+    This is the generator paper2 round 18 was written for.  `hierarchical_subspaces` nests
+    every leaf inside its parent's subspace, so the whole tree is one kind of object and a
+    flat GMM with enough components can represent it directly -- which is why rounds 15/16
+    found the recursion and the flat baseline tied.  A taxonomy is different: the coarse
+    level and the leaf level are separated by *different kinds* of variation.
+
+    * coarse group ``c`` has centre ``parent_sep * u_c`` for a random unit ``u_c``, so the
+      coarse level is a location split and is easy to see marginally;
+    * leaf ``(c, f)`` has centre ``parent_centre + leaf_shift * v_{c,f}`` and lives on its
+      own random ``r``-dimensional subspace ``B_{c,f}``.
+
+    With ``leaf_shift`` large the leaves are also location-separated and a flat model has no
+    disadvantage.  With ``leaf_shift`` small the leaves of a parent nearly coincide in
+    location and differ only in orientation, so the leaf structure is only visible *after*
+    conditioning on the parent -- the regime where a top-down recursion should have something
+    a flat mixture does not.
+
+    The number of leaves per parent varies (``coarse``), which a flat model with a single
+    ``K`` cannot match.
+
+    Parameters:
+        n_samples (int): total number of samples.
+        dim (int): ambient dimension.
+        coarse (tuple): number of leaves per coarse group (defines the tree).
+        ranks (tuple): intrinsic dimension of the leaves (cycled) when `equal_rank` is None.
+        noise (float): isotropic observation noise.
+        seed (int): random seed.
+        parent_sep (float): distance between coarse-group centres.
+        leaf_shift (float): how far a leaf centre moves from its parent centre.  0 means the
+            leaves differ only in orientation.
+        equal_rank (int or None): if given, every leaf uses this intrinsic dimension.
+        leaf_scale (float): extent of a leaf along each of its own directions.
+
+    Returns:
+        X (array (n, dim)): samples.
+        y_fine (array (n,)): leaf label.
+        y_coarse (array (n,)): coarse label.
+        info (dict): ground-truth tree, parent map, centres and subspace bases.
+    """
+    rng = np.random.default_rng(seed)
+    n_coarse = len(coarse)
+    n_fine = int(np.sum(coarse))
+
+    # coarse centres: random directions, well separated
+    U = rng.normal(size=(n_coarse, dim))
+    U /= np.linalg.norm(U, axis=1, keepdims=True)
+    parent_center = parent_sep * U
+
+    child_basis, child_center, parent_of_fine, child_rank = [], [], [], []
+    for c in range(n_coarse):
+        for f in range(coarse[c]):
+            r = int(equal_rank if equal_rank is not None else ranks[f % len(ranks)])
+            B, _ = np.linalg.qr(rng.normal(size=(dim, r)))
+            v = rng.normal(size=dim)
+            v /= np.linalg.norm(v)
+            child_basis.append(B)
+            child_center.append(parent_center[c] + leaf_shift * v)
+            parent_of_fine.append(c)
+            child_rank.append(r)
+
+    y_fine = np.repeat(np.arange(n_fine), n_samples // n_fine)
+    extra = n_samples - len(y_fine)
+    if extra > 0:
+        y_fine = np.concatenate([y_fine, rng.integers(0, n_fine, size=extra)])
+    rng.shuffle(y_fine)
+    y_coarse = np.asarray(parent_of_fine)[y_fine]
+
+    X = np.zeros((n_samples, dim))
+    for i in range(n_samples):
+        k = int(y_fine[i])
+        B = child_basis[k]
+        z = rng.normal(size=B.shape[1])
+        X[i] = child_center[k] + leaf_scale * (B @ z) + noise * rng.normal(size=dim)
+
+    info = dict(n_coarse=n_coarse, coarse=tuple(coarse), n_fine=n_fine,
+                parent_of_fine=np.asarray(parent_of_fine),
+                parent_center=parent_center, child_center=np.asarray(child_center),
+                child_basis=np.asarray(child_basis), child_rank=np.asarray(child_rank),
+                leaf_shift=leaf_shift, parent_sep=parent_sep)
+    return X, y_fine, y_coarse, info

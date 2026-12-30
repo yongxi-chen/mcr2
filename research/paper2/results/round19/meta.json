@@ -1,0 +1,30 @@
+{
+  "dim": 32,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "eps": 0.5,
+  "max_depth": 2,
+  "max_children": 7,
+  "k_grid": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    14,
+    20,
+    28,
+    35
+  ],
+  "reg_rel": 0.02,
+  "test_size": 0.3,
+  "out": "results/round19",
+  "n_true_leaves": 33,
+  "n_true_coarse": 7,
+  "n_test": 3591,
+  "explained_var": 0.062140123597680536
+}

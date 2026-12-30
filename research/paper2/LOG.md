@@ -1340,6 +1340,102 @@ real two-level taxonomy, which the synthetic line cannot substitute for.
 
 ---
 
+## Round 19 — the recursion on a real two-level taxonomy (WOS-11967)
+
+Config: WOS-11967, 11967 Web-of-Science abstracts, **verified** hierarchy of 7 coarse groups and
+33 leaf topics (3-5 leaves per group). Features: TF-IDF (`max_features=20000`, `sublinear_tf`,
+`min_df=3`, English stopwords) fitted on the training split only → `TruncatedSVD(dim)` → L2
+normalize. Stratified 70/30 split by leaf label; every method clusters the **test** batch
+(n=3591), so all methods share one inference mode (transductive on that batch).
+`eps=0.5`, `reg_covar = 0.02 x per-coordinate variance`, `max_depth=2`, `max_children=7`
+(the truth has 7 coarse groups, so a smaller cap would have decided the result by capacity
+rather than by criterion). 3 seeds at `dim=32`, 2 seeds at `dim=64`.
+Code: `exp10_wos.py`, loader `common/wos.py`. Data mirrored from
+<https://github.com/wuchengyuan88/document-classification> (original: Kowsari et al., HDLTex,
+<https://data.mendeley.com/datasets/9rw3vkcfy4/2>), kept under `data/` which is gitignored.
+Command and settings in `results/round19/meta.json`; numbers in `results/round19/sweep.csv`.
+
+**Question.** Rounds 14-18 ran on synthetic subspaces, where the leaf functional turned out to be
+load-bearing (round 15) and the recursion tied the flat baselines (rounds 15/16). Does either
+result survive on real data with a labelled hierarchy?
+
+**`dim=32`, 3 seeds (leaf ARI against the 33 true topics):**
+
+| method | leaf ARI | ±std | leaves | `par_ari_matched` | `parent_recovery` |
+|---|---|---|---|---|---|
+| `kmeans_select` | **0.4783** | 0.0086 | 35 | 0.1707 | 0.3030 |
+| `flat_select_S_total` | 0.4723 | 0.0111 | 35 | 0.3196 | 0.3333 |
+| `flat_oracle_K` | 0.4700 | 0.0093 | 33 | 0.2789 | 0.3333 |
+| `induce_rate` | 0.4480 | 0.0069 | 46.7 | **0.4971** | **0.7374** |
+| `induce_nll` | 0.4440 | 0.0098 | 49 | 0.4971 | 0.7374 |
+| `ward_oracle` | 0.4284 | 0.0190 | 33 | 0.4683 | 0.7576 |
+| `flat_select_bic` | 0.1941 | 0.0234 | 6.3 | 0.4991 | 0.7374 |
+
+**`dim=64`, 2 seeds** — same ordering: `induce_rate` leaf ARI 0.4271 vs `flat_select_S_total`
+0.4808, `kmeans_select` 0.4712, `flat_oracle_K` 0.4763, `ward_oracle` 0.4045; `par_ari_matched`
+0.4886 vs 0.02-0.20 for the flat methods; `parent_recovery` 0.7576 vs 0.30-0.36.
+
+**What actually happened.** Three things, and they point in different directions.
+
+1. **On leaves the recursion is behind the flat baselines, significantly.** At `dim=32`:
+   `induce_rate` vs `kmeans_select` −0.030 (p = 0.010), vs `flat_select_S_total` −0.024
+   (p = 0.042), vs `flat_oracle_K` −0.022 (p = 0.034). It is *ahead* of `ward_oracle` by +0.020
+   but that is not significant (p = 0.21). At `dim=64` the same gaps are −0.044 to −0.054
+   (p = 0.09-0.19, not significant at 2 seeds) and +0.023 over Ward (p = 0.21).
+2. **On the coarse level the recursion wins by a wide margin, significantly.** `parent_recovery`
+   +0.43 vs `kmeans_select` (p = 0.010), +0.40 vs `flat_select_S_total` (p = 0.012), +0.40 vs
+   `flat_oracle_K` (p = 0.006); `par_ari_matched` +0.18 to +0.33 (p = 0.006-0.080). The flat
+   methods essentially do not recover the 7 coarse groups (0.17-0.32 ARI); the recursion recovers
+   them at 0.50. `flat_select_bic` matches the recursion's coarse score only by collapsing to
+   6.3 leaves, i.e. by returning the coarse partition as its leaves and scoring 0.194 on leaves.
+3. **The coding-rate leaf functional contributes nothing here.** `induce_rate` vs `induce_nll`:
+   +0.004 leaf ARI (p = 0.60) at `dim=32`, and *identical* at `dim=64` (0.4271 both, every metric
+   equal). Round 15's "the coding rate is load-bearing" does **not** replicate on real data.
+
+**Initial interpretation.** The recursion learns the *hierarchy* and not the *leaves*. That is the
+opposite of what rounds 14-18 suggested, and the mechanism is visible in the leaf counts: the
+recursion over-splits to 46-49 leaves against 33 true, and over-splitting costs leaf ARI but costs
+nothing at the coarse level, where the extra leaves still sit under the right parent. On synthetic
+subspaces the unregularised NLL over-split *catastrophically* (16 leaves at the capacity ceiling,
+ARI 0.22 vs the rate's 0.42), which is why the rate looked load-bearing there; on WOS both
+functionals over-split to about the same degree, so the rate's regularisation has nothing to
+protect against. **The round-15 leaf-functional claim is a property of the synthetic generator,
+not of the method.**
+
+**Alternative explanations.** (i) The features are weak: TF-IDF + SVD(32) explains only 9% of the
+variance, and every method lands in a narrow 0.43-0.48 band on leaves, so the leaf comparison may
+be dominated by feature quality rather than by the criterion. `dim=64` gives the same ordering,
+which argues against this being a dimension artefact, but a stronger encoder could move all
+numbers. (ii) `parent_recovery` and `par_ari_matched` are not fully size-matched: a method that
+induces more leaves gets more chances to place a true leaf's samples under the right parent, and
+the recursion induces 46-49 leaves against the flat baselines' 33-35. `ward_oracle` induces
+exactly 33 and still scores 0.468/0.758, so the coarse advantage is not purely a leaf-count
+artefact, but it is not clean either. (iii) `flat_oracle_K` uses `n_init=3` while
+`flat_select_*` use `n_init=1`; the oracle is therefore the *stronger* flat baseline, which makes
+the recursion's coarse-level win harder to explain away, not easier. (iv) The `eps` sweep below
+was run on the test set, so it is **exploratory** and is reported as a diagnostic only.
+
+**Diagnostic: `eps` has no headroom (exploratory, test set, 1 seed, `dim=32`).** `induce_rate`
+leaf ARI by `eps`: 0.4412 (≤0.25) → **0.4552 (0.5)** → 0.2328 (1.0) → 0.0000 (≥2.0), with leaves
+49 → 46 → 13 → 1. `induce_nll` is flat at 0.4412 for every `eps`, as expected since its leaf
+functional does not use `eps`. The operating point `eps=0.5` was fixed in rounds 14-18 before
+WOS was touched, and it sits at the peak of a narrow peak; nothing is gained by moving it.
+
+**Data caveat.** The mirrored `Y.txt` contains **33** leaf labels with per-group counts
+(5,3,5,5,5,5,5), whereas the HDLTex paper describes WOS-11967 as 7 groups x 5 sub-classes = 35.
+The mirror is missing two leaf classes (or merges them). `YL2.txt` (5 classes) is *not* a
+coarsening of `Y` or `YL1` and is not used. All numbers here are for the hierarchy as it exists in
+the file: 7 coarse → 33 leaves.
+
+**Baseline numbers from the literature are not comparable.** Every published WOS-11967 result is
+**supervised** classification accuracy — HDLTex 86.07%, DNN 80.02%, CNN 83.29%, SVM 80.65%,
+Bi-LSTM 92.81% — on a different task with a different metric. They are cited as context for what
+the dataset supports, not as a comparison to the unsupervised ARI above.
+
+**Next action.** The leaf-functional claim is now settled as synthetic-only. What remains open for
+paper 2 is whether the coarse-level advantage is worth a paper on its own, and whether it survives
+a stronger feature encoder.
+
 ## Round 17 — the coding rate's `eps` *is* the regulariser: one parameter, three regimes
 
 Config: `d32-n010-r3` (`coarse=(3,3,2)` 8 leaves), `equal_rank=3`, `dim=32`, `noise=0.1`, `n=3000`,
