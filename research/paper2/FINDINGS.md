@@ -6,37 +6,56 @@ cited where they measure the same task; where they do not, that is stated.
 
 ## The finding
 
-**On real data with a labelled hierarchy, a recursive configuration model learns the *hierarchy*
-and not the *leaves*.** On WOS-11967 (7 coarse groups, 33 leaf topics) the recursion recovers the
-coarse structure far better than any flat baseline, while on the leaf topics it is close to but
-behind them. The coding-rate leaf functional is not what buys either result.
+**Across two real taxonomies, a recursive configuration model assigns true leaves to the correct
+parent better than flat methods do — and does not recover leaves, nor produce a better parent
+partition than Ward.** The coding-rate leaf functional is not what buys any of it.
 
-WOS-11967, `dim=32`, 3 seeds, test n=3591 (`round19/sweep.csv`):
+WOS-11967 (7 coarse groups, 33 leaf topics), `dim=32`, 3 seeds, test n=3591
+(`round19/sweep.csv`):
 
 | method | leaf ARI | leaves | `par_ari_matched` | `parent_recovery` |
 |---|---|---|---|---|
 | `kmeans_select` | **0.4783** | 35 | 0.1707 | 0.3030 |
 | `flat_select_S_total` | 0.4723 | 35 | 0.3196 | 0.3333 |
 | `flat_oracle_K` | 0.4700 | 33 | 0.2789 | 0.3333 |
-| `induce_rate` | 0.4480 | 46.7 | **0.4971** | **0.7374** |
+| `induce_rate` | 0.4480 | 46.7 | **0.4971** | 0.7374 |
 | `induce_nll` | 0.4440 | 49 | 0.4971 | 0.7374 |
-| `ward_oracle` | 0.4284 | 33 | 0.4683 | 0.7576 |
+| `ward_oracle` | 0.4284 | 33 | 0.4683 | **0.7576** |
 | `flat_select_bic` | 0.1941 | 6.3 | 0.4991 | 0.7374 |
 
-Leaf ARI: `induce_rate` is behind `kmeans_select` by −0.030 (p = 0.010), `flat_select_S_total` by
-−0.024 (p = 0.042), `flat_oracle_K` by −0.022 (p = 0.034); ahead of `ward_oracle` by +0.020
-(p = 0.21, not significant). `dim=64` (2 seeds) gives the same ordering with wider gaps
-(−0.044 to −0.054 on leaves, p = 0.09-0.19).
+RCV1-v2 (4 coarse groups, 32 leaf topics), `dim=32`, 3 seeds, test n=3575
+(`round20/sweep.csv`):
 
-Coarse level: `parent_recovery` +0.43 / +0.40 / +0.40 over the three flat baselines
-(p = 0.010 / 0.012 / 0.006). The flat methods barely recover the 7 coarse groups (0.17-0.32 ARI);
-the recursion recovers them at 0.50. `flat_select_bic` matches the recursion's coarse score only
-by collapsing to 6.3 leaves — returning the coarse partition as its leaves, and scoring 0.194 on
-leaves.
+| method | leaf ARI | leaves | `par_ari_matched` | `parent_recovery` |
+|---|---|---|---|---|
+| `flat_oracle_K` | **0.3570** | 32 | −0.0219 | 0.3125 |
+| `kmeans_select` | 0.3557 | 35 | −0.0219 | 0.3750 |
+| `ward_oracle` | 0.3532 | 32 | **0.3987** | 0.5938 |
+| `flat_select_S_total` | 0.3368 | 35 | −0.0195 | 0.3229 |
+| `flat_select_bic` | 0.3296 | 10 | 0.0779 | 0.5729 |
+| `induce_rate` | 0.2654 | 58.3 | 0.1631 | **0.6354** |
+| `induce_nll` | 0.2583 | 64 | 0.1631 | 0.6354 |
 
-The mechanism is visible in the leaf counts: the recursion over-splits to 46-49 leaves against 33
-true. Over-splitting costs leaf ARI and costs nothing at the coarse level, where the extra leaves
-still sit under the right parent.
+What replicates across both, and what does not:
+
+| | WOS | RCV1 |
+|---|---|---|
+| leaf ARI, `induce_rate` | 0.448 | 0.265 |
+| leaf ARI, best flat | 0.478 (K-Means) | 0.357 (oracle-K GMM) |
+| leaf gap | −0.030 (p = 0.010) | −0.090 (p < 0.001) |
+| `par_ari_matched`, `induce_rate` | **0.497** (best of all) | 0.163 (**loses to Ward's 0.399**) |
+| `parent_recovery`, `induce_rate` | 0.737 (Ward 0.758) | **0.635** (best of all) |
+| `induce_rate` vs `induce_nll` | +0.004 (p = 0.60) | +0.007 (p = 0.36) |
+
+- **Leaves: the recursion loses on both, significantly, and by more on RCV1.** It over-splits to
+  46.7 leaves against 33 true on WOS and 58.3 against 32 on RCV1 — the second at the
+  `max_depth x max_children` ceiling. Over-splitting costs leaf ARI and costs nothing at the coarse
+  level, where the extra leaves still sit under the right parent.
+- **`parent_recovery`: the recursion is at or near the top on both** (p = 0.004-0.012 over the flat
+  baselines). This is the one coarse result that replicates.
+- **`par_ari_matched`: does not replicate.** The recursion wins it outright on WOS and loses to Ward
+  on RCV1. The WOS coarse win was real but metric- and dataset-specific.
+- **The coding-rate leaf contributes nothing on either** (+0.004 and +0.007, both n.s.).
 
 ## What this corrects
 

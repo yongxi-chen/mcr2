@@ -1340,6 +1340,79 @@ real two-level taxonomy, which the synthetic line cannot substitute for.
 
 ---
 
+## Round 20 — the second real taxonomy (RCV1-v2): the coarse advantage does not fully replicate
+
+Config: RCV1-v2 (Reuters Corpus Volume 1, reformatted at
+<https://github.com/wanxueyao/RCV1-Dataset>), ten days 1996-08-20 .. 1996-08-29, kept under
+gitignored `data/rcv1/`. Two restrictions, both recorded in `common/rcv1.py` because they shape the
+dataset: **single-topic documents only** (RCV1 is multi-label, so a document's "true leaf" is
+otherwise undefined; 88% of the corpus qualifies), and **at most 8 leaves per coarse group** (RCV1
+has 9-32 leaves per group and a depth-2 tree with `max_children=K` costs about `K^3` greedy fits,
+so the full 82-leaf tree is not representable at any feasible `K`; keeping the 8 most frequent
+leaves per group retains 88% of the single-topic documents). Result: 11914 documents, **4 coarse
+groups x 8 leaves = 32 leaf topics**, leaf frequencies spanning 47 to 1562 documents.
+Features and protocol identical to round 19: TF-IDF fitted on train -> SVD(32) -> L2, stratified
+70/30 by leaf, test n=3575, `eps=0.5`, `reg_covar = 0.02 x per-coordinate variance`,
+`max_depth=2`, `max_children=8`, 3 seeds. Code: `exp11_rcv1.py`. Numbers in
+`results/round20/sweep.csv`; settings in `results/round20/meta.json`.
+
+**Question.** Round 19 found the recursion recovers the coarse hierarchy far better than flat
+baselines on WOS-11967 while losing on leaves. One dataset cannot say whether the coarse advantage
+is a property of the method or of WOS. RCV1 is the contrast case: news text rather than scientific
+abstracts, 4 coarse groups rather than 7, and very unbalanced leaf frequencies.
+
+**Leaf ARI against the 32 true topics (3 seeds):**
+
+| method | leaf ARI | ±std | leaves | `par_ari_matched` | `parent_recovery` |
+|---|---|---|---|---|---|
+| `flat_oracle_K` | **0.3570** | 0.0170 | 32 | −0.0219 | 0.3125 |
+| `kmeans_select` | 0.3557 | 0.0091 | 35 | −0.0219 | 0.3750 |
+| `ward_oracle` | 0.3532 | 0.0098 | 32 | **0.3987** | 0.5938 |
+| `flat_select_S_total` | 0.3368 | 0.0198 | 35 | −0.0195 | 0.3229 |
+| `flat_select_bic` | 0.3296 | 0.0224 | 10 | 0.0779 | 0.5729 |
+| `induce_rate` | 0.2654 | 0.0103 | 58.3 | 0.1631 | **0.6354** |
+| `induce_nll` | 0.2583 | 0.0035 | 64 | 0.1631 | 0.6354 |
+
+**What actually happened.** The leaf result replicates and gets worse; the coarse result splits.
+
+1. **Leaves: the recursion loses, significantly and by more than on WOS.** `induce_rate` vs
+   `flat_oracle_K` −0.092 (p = 0.003), vs `kmeans_select` −0.090 (p < 0.001), vs `ward_oracle`
+   −0.088 (p < 0.001), vs `flat_select_S_total` −0.071 (p = 0.012). On WOS the same comparison was
+   −0.022 to −0.030. The recursion over-splits to 58-64 leaves against 32 true, i.e. to the
+   `max_depth x max_children` ceiling, and the over-splitting costs more here because RCV1's leaf
+   frequencies are very unbalanced (47 to 1562 documents).
+2. **Coarse: the two coarse metrics disagree, and only one of them replicates.** `parent_recovery`
+   — for each true leaf, is the majority predicted parent correct — is highest for the recursion
+   (0.635 vs 0.31-0.38 for the flat methods, p = 0.004-0.007), matching WOS. But `par_ari_matched`
+   — the induced parent partition merged down to 4 groups label-free, then ARI — is **0.163 for the
+   recursion against 0.399 for `ward_oracle`** (p = 0.081). On WOS the recursion won this metric
+   outright (0.497 vs 0.17-0.32). So the recursion reliably puts each true leaf under the right
+   parent, but on RCV1 its *parent partition* is worse than Ward's.
+3. **The coding-rate leaf is again not load-bearing.** `induce_rate` vs `induce_nll`: +0.007 leaf
+   ARI (p = 0.358) and identical coarse metrics. Same as WOS (+0.004, p = 0.60) and round 18.
+
+**Initial interpretation.** Across two real taxonomies the recursion does one thing consistently: it
+assigns true leaves to the correct parent better than flat methods do. It does not produce a better
+parent *partition* than Ward, and it does not recover leaves. The WOS coarse-level win was real but
+metric-specific and dataset-specific; the honest statement of the finding is the narrower one.
+
+**Alternative explanations.** (i) The 8-leaves-per-group restriction makes RCV1 balanced by
+construction, which the original is not; the unbalanced frequencies that remain (47-1562) are a
+property of the kept leaves, and the recursion's over-splitting may interact with them. (ii)
+`max_children=8` exactly equals the true branching factor, so the recursion has no slack; a larger
+cap would let it over-split further, a smaller one would make it capacity-limited. (iii) SVD(32)
+explains 12.2% of the variance on RCV1 against 9.0% on WOS, and all methods score lower on RCV1
+leaves (0.26-0.36 vs 0.43-0.48), so the dataset is harder in absolute terms and the gaps are not
+directly comparable across the two rounds. (iv) `parent_recovery` is not size-matched: the
+recursion induces 58 leaves against the flat baselines' 32-35, and more induced leaves give more
+chances to place a true leaf's samples under the right parent. `ward_oracle` induces exactly 32 and
+scores 0.594, so the advantage survives, but it is not clean.
+
+**Next action.** Two real taxonomies is enough to state the finding and its boundary. What remains
+open is whether the leaf-level loss is a property of the criterion or of the features: every method
+scores in a narrow band on leaves in both datasets, which points at the TF-IDF+SVD features rather
+than at the recursion.
+
 ## Round 19 — the recursion on a real two-level taxonomy (WOS-11967)
 
 Config: WOS-11967, 11967 Web-of-Science abstracts, **verified** hierarchy of 7 coarse groups and
