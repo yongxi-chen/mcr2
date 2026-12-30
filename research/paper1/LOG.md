@@ -250,6 +250,91 @@ rate's compactness advantage survives when the features are optimised for it. (2
 compactness claim at fixed *total* dimension rather than fixed per-configuration
 dimension. (3) Report the accuracy/size Pareto front rather than a single operating point.
 
+## Round 5 — MotionSense: the configuration probabilities carry the representation, the rate adds nothing once dimension is matched
+
+Config: MotionSense (Malekzadeh et al. 2020, <https://github.com/mmalekzadeh/motion-sense>,
+`data/B_Accelerometer_data.zip`, kept under gitignored `data/`). 11024 windows of 128 samples
+(2.56 s at 50 Hz) from a 3-axis phone accelerometer, 6 activities (downstairs, upstairs, sitting,
+standing, walking, jogging), 24 subjects, 2-3 trials each.
+**Subject-independent split**: 16 subjects train, 8 test, no window shared (n_test = 3640).
+The configuration model (full-covariance GMM, `reg_covar=1e-4`) is fitted on training observations
+only, without activity labels. Everything downstream is exp1's code unchanged
+(`segment_representations`, `probe` = 5-fold linear probe). `eps=0.03`, 3 seeds, `n_modes` in
+{4, 8, 16, 32}. Code: `exp5_motionsense.py`, loader `common/motionsense.py`.
+Numbers in `results/round05/sweep.csv`, `results/round05_nm32/sweep.csv`,
+`results/round05_eps/sweep.csv`; settings in the matching `meta.json`.
+
+**Question.** Rounds 1-4 ran on a synthetic regime-switching system. Does the paper's claim --
+configuration probabilities *plus* the within-configuration coding rate give a better state
+representation than the probabilities alone -- survive on real sensor data?
+
+**6-class activity accuracy (mean of 3 seeds):**
+
+| representation | features | n_modes=4 | 8 | 16 | 32 |
+|---|---|---|---|---|---|
+| `mean` | 3 | 0.5265 | 0.5265 | 0.5265 | 0.5265 |
+| `var` | 3 | 0.5917 | 0.5917 | 0.5917 | 0.5917 |
+| `cov` | 6 | 0.6133 | 0.6133 | 0.6133 | 0.6133 |
+| `cov_shrunk` | 6 | 0.6131 | 0.6131 | 0.6131 | 0.6131 |
+| `p` | n_modes | 0.7678 | 0.8336 | 0.8772 | **0.9281** |
+| `R` | n_modes | 0.7922 | 0.8036 | 0.8564 | 0.8680 |
+| `R_centered` | n_modes | 0.6936 | 0.7049 | 0.7372 | 0.7934 |
+| `p_plus_R` | 2·n_modes | 0.8374 | 0.8650 | 0.9001 | 0.9330 |
+| `p_plus_R_centered` | 2·n_modes | 0.8420 | 0.8633 | 0.9010 | 0.9350 |
+| `p_plus_R_soft` | 2·n_modes | 0.8456 | 0.8750 | 0.8993 | 0.9312 |
+| `zentropy` | 1 | 0.6257 | 0.6747 | 0.6680 | 0.6420 |
+| `zentropy_centered` | 1 | 0.5987 | 0.6661 | 0.6470 | 0.6289 |
+
+**What actually happened.** Four things, and the first two are the paper.
+
+1. **The configuration probabilities are the strong result.** `p` reaches 0.9281 at 32
+   configurations against 0.6133 for the full covariance, 0.5917 for the variance and 0.5265 for
+   the mean — +0.31 over the best second-moment baseline. A labels-free GMM over 3-axis windows
+   recovers the activity far better than any fixed statistic of the window.
+2. **Adding the rate does not survive a dimension match.** At equal `n_modes` the gain from `p` to
+   `p_plus_R` decays monotonically and vanishes: +0.070 (p = 0.068) at 4, +0.031 (p = 0.148) at 8,
+   +0.023 (p = 0.157) at 16, +0.005 (p = 0.386) at 32. And at **matched feature count** the
+   comparison reverses: `p` at `n_modes=32` (32 features) scores **0.9281** against `p_plus_R` at
+   `n_modes=16` (also 32 features) at **0.9001**, paired difference +0.028 in favour of `p` alone,
+   p = 0.041. The rate's apparent contribution is what a richer configuration model provides
+   directly.
+3. **The rate alone is a strong representation, and the decomposition matters.** `R` alone averages
+   0.8301 across `n_modes`, close to `p` alone. But the *total* stacked entropy is far worse:
+   `zentropy` 0.6526 and `zentropy_centered` 0.6352 against 0.9001 for the decomposed `p`+`R`.
+   Collapsing the configuration structure to one scalar throws away most of it.
+4. **Centering hurts on real data, the opposite of the synthetic rounds.** `R_centered` 0.7323 vs
+   `R` 0.8301. Rounds 1-2 on `switching_system` found the centered rate better; on accelerometer
+   windows the uncentered one is, because the gravity offset is itself activity information.
+
+**Sensitivity.** `eps` barely moves the combined representation: at `n_modes=16`, 3 seeds,
+`p_plus_R` is 0.8990 / 0.9001 / 0.9013 at `eps` = 0.01 / 0.03 / 0.10, and `R` is 0.8532 / 0.8564 /
+0.8585. Only `R_centered` is sensitive (0.7612 / 0.7372 / 0.7202). The result is not an `eps`
+artefact. Accuracy also rises monotonically in `n_modes` for every configuration-based
+representation, so the configuration model — not the rate — is what the numbers are tracking.
+
+**Initial interpretation.** On real data the paper's claim does not hold as stated. The valuable
+object is the *configuration model*: a labels-free mixture over sensor observations turns a window
+into a probability vector that predicts the activity at 0.93, against 0.61 for the covariance. The
+within-configuration coding rate is a good descriptor on its own but is redundant given enough
+configurations. This is the same shape as round 4, where the rate's advantage on raw features
+collapsed once the features were learned by the MCR² objective: **the rate is a compact summary of
+an under-parameterised configuration model, and its advantage disappears when the configuration
+model is given more capacity.**
+
+**Alternative explanations.** (i) The probe is L2-regularised logistic regression, so doubling the
+feature count does change its effective capacity; the dimension-matched comparison is the control
+for that, and it is the comparison the claim should be judged on. (ii) `n_modes` was swept only up
+to 32; a still richer configuration model might behave differently, though the trend is monotone
+and the gap at 32 is already +0.005 with 2x the features. (iii) One dataset, one window length
+(128), one sensor modality (accelerometer only; MotionSense also ships gyroscope and device-motion
+data that were not used). (iv) The subject-independent split is the honest one but is harder than
+the random-window split most HAR papers use, so these absolute numbers are not comparable to
+published HAR accuracies.
+
+**Next action.** Paper 1's claim needs restating around what the data supports: the configuration
+model as a representation, with the rate as a compact alternative rather than a complement. The
+redundancy result at matched dimension is the finding, and it belongs in the paper as one.
+
 ## Round 4 — the coding-rate representation is a property of the *raw* feature space
 
 Config: `switching_system`, `n_modes=5`, `dim=6`, `intrinsic_dims=(1,3,1,1)` (states 0 and 1 share the

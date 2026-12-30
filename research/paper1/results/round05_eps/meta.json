@@ -1,0 +1,26 @@
+{
+  "n_modes": 16,
+  "epss": [
+    0.01,
+    0.1
+  ],
+  "window": 128,
+  "n_train_subjects": 16,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "out": "results/round05_eps",
+  "n_windows": 11024,
+  "n_test": 3734,
+  "n_train": 7290,
+  "activities": [
+    "dws",
+    "ups",
+    "sit",
+    "std",
+    "wlk",
+    "jog"
+  ]
+}
