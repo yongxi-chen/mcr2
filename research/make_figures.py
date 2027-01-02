@@ -389,7 +389,51 @@ def fig8():
 
 
 
+def fig9():
+    """Round 22: the third real taxonomy, side by side with rounds 19 and 20.
+
+    The point of the figure is that no metric wins on all three datasets -- so the panels are
+    drawn on a common axis per metric, with the three datasets as groups.
+    """
+    specs = [('round19', 'WOS-11967\n7 x 33'), ('round20', 'RCV1-v2\n4 x 32'),
+             ('round22', 'BlurbGenreCollection\n5 x 29')]
+    metrics = [('parent_recovery', 'parent_recovery'),
+               ('par_ari_matched', 'par_ari_matched'),
+               ('leaf_acc', 'leaf_acc'),
+               ('leaf_ari', 'leaf_ari')]
+    methods = ['induce_rate', 'induce_nll', 'ward_oracle', 'kmeans_select',
+               'flat_oracle_K', 'flat_select_S_total', 'flat_select_bic']
+    fig, axes = plt.subplots(1, 4, figsize=(19, 4.8))
+    x = np.arange(len(specs)); w = 0.11
+    for ax, (metric, title) in zip(axes, metrics):
+        for i, meth in enumerate(methods):
+            vals, errs = [], []
+            for d, _ in specs:
+                path = os.path.join(P2, d, 'sweep.csv')
+                if not os.path.exists(path):
+                    vals.append(np.nan); errs.append(0); continue
+                sub = pd.read_csv(path)
+                sub = sub[sub.method == meth][metric].dropna()
+                vals.append(sub.mean() if len(sub) else np.nan)
+                errs.append(sub.std() if len(sub) > 1 else 0)
+            col = OURS if meth == 'induce_rate' else (STRONG if meth == 'ward_oracle' else BASE)
+            ax.bar(x + (i - 3) * w, vals, w, yerr=errs, capsize=1.5, color=col,
+                   label=meth if metric == 'parent_recovery' else None,
+                   edgecolor='black' if meth == 'induce_rate' else 'none', linewidth=0.6)
+        ax.axhline(0, color='black', lw=0.6)
+        ax.set_xticks(x); ax.set_xticklabels([lab for _, lab in specs], fontsize=8)
+        ax.set_title(title, fontsize=10); ax.grid(alpha=0.3, axis='y')
+    axes[0].set_ylabel('metric value')
+    axes[0].legend(fontsize=7, ncol=2, loc='upper left')
+    fig.suptitle('Round 22 — no metric wins on all three real taxonomies\n'
+                 'red = ours, dark = Ward (oracle K), grey = flat baselines', fontsize=11)
+    fig.tight_layout(rect=[0, 0, 1, 0.90])
+    fig.savefig(os.path.join(OUT, 'fig9_three_datasets.png'), dpi=150)
+    plt.close(fig)
+
+
+
 if __name__ == '__main__':
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); fig8()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); fig8(); fig9()
     for f in sorted(os.listdir(OUT)):
         print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')
