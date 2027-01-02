@@ -1,0 +1,33 @@
+{
+  "n_modes": [
+    8
+  ],
+  "epss": [
+    0.01,
+    0.03
+  ],
+  "windows": [
+    1200,
+    2400
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "label": "coarse",
+  "out": "/home/user/mcr2/research/paper1/results/round07",
+  "n_windows": 3312,
+  "n_test": 1004,
+  "n_train": 2308,
+  "n_recordings": 56,
+  "n_classes": 4,
+  "class_names": [
+    "B",
+    "IR",
+    "OR",
+    "Normal"
+  ]
+}

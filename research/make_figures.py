@@ -433,7 +433,57 @@ def fig9():
 
 
 
+def fig10():
+    """Round 7: CWRU bearing, the second signal modality, next to MotionSense (round 6)."""
+    s = pd.read_csv(os.path.join(P1, 'round07', 'sweep.csv'))
+    windows = sorted(s.window.unique())
+    show = ['p', 'R_centered', 'p_plus_R_centered', 'p_plus_R_soft', 'R_over_p',
+            'zentropy_centered', 'cov']
+    cols = {'p': '#333333', 'p_plus_R_centered': OURS, 'p_plus_R_soft': '#e08a3c',
+            'R_over_p': '#8e44ad', 'R_centered': '#2980b9', 'zentropy_centered': '#16a085',
+            'cov': '#95a5a6'}
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5.0))
+    for rep in show:
+        d = s[s.representation == rep].groupby('window').acc.mean()
+        if len(d):
+            axes[0].plot(d.index, d.values, marker='o', color=cols.get(rep, BASE), label=rep,
+                         lw=2.6 if rep == 'p_plus_R_centered' else 1.4,
+                         ms=7 if rep == 'p_plus_R_centered' else 4)
+    axes[0].set_xticks(windows); axes[0].set_xticklabels([str(w) for w in windows])
+    axes[0].set_xlabel('window length (samples at 12 kHz)')
+    axes[0].set_ylabel('4-class fault accuracy')
+    axes[0].set_title('Round 7 — CWRU bearing: accuracy vs window length\n'
+                      '(mean of 5 recording-level splits, 2 eps)', fontsize=10)
+    axes[0].legend(fontsize=8); axes[0].grid(alpha=0.3)
+
+    # side-by-side with MotionSense: same representation, different modality
+    ms = pd.read_csv(os.path.join(P1, 'round06', 'sweep.csv'))
+    labels, ours_v, p_v, deltas = [], [], [], []
+    for tag, df, col in [('MotionSense\nactivity (6 cls)', ms, 'window'),
+                         ('CWRU\nfault (4 cls)', s, 'window')]:
+        a = df[df.representation == 'p_plus_R_centered'].groupby(col).acc.mean()
+        b = df[df.representation == 'p'].groupby(col).acc.mean()
+        labels.append(tag); ours_v.append(a.mean()); p_v.append(b.mean())
+        deltas.append(a.mean() - b.mean())
+    x = np.arange(len(labels)); w = 0.34
+    axes[1].bar(x - w / 2, p_v, w, label='p (probabilities alone)', color='#7f8c8d')
+    axes[1].bar(x + w / 2, ours_v, w, label='p + R_centered (ours)', color=OURS)
+    for i, d in enumerate(deltas):
+        axes[1].text(i, max(ours_v[i], p_v[i]) + 0.012, '%+.3f' % d, ha='center',
+                     fontsize=10, color=OURS, fontweight='bold')
+    axes[1].set_xticks(x); axes[1].set_xticklabels(labels, fontsize=9)
+    axes[1].set_ylim(0.7, 1.05)
+    axes[1].set_ylabel('accuracy')
+    axes[1].set_title('The same representation on two different modalities\n'
+                      '(both: 20 of 20 cells won, p < 1e-6)', fontsize=10)
+    axes[1].legend(fontsize=8, loc='lower right'); axes[1].grid(alpha=0.3, axis='y')
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, 'fig10_cwru.png'), dpi=150)
+    plt.close(fig)
+
+
+
 if __name__ == '__main__':
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); fig8(); fig9()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); fig8(); fig9(); fig10()
     for f in sorted(os.listdir(OUT)):
         print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')
