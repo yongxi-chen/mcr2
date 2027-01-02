@@ -100,6 +100,17 @@ ARI = (RI − E[RI]) / (max(RI) − E[RI]),对随机标签做了期望校正:1.0
 
 ## 四、结果
 
+每张表对应一张图,在 `research/figures/` 下,由 `research/make_figures.py` 从本节引用的同一个 CSV 直接读数生成(不硬编码,因此图不会与表漂移);显著性在图上用 `***`/`**`/`*`/`n.s.` 标注。
+
+| 表 | 图 |
+|---|---|
+| `parent_recovery` | `fig1_parent_recovery.png` |
+| 真实数据 `leaf_ari` 与 `par_ari_matched` | `fig2_real_leaf_and_coarse.png` |
+| 编码率叶 vs 高斯叶消融 | `fig3_leaf_functional_ablation.png` |
+| 构造性场景 `acc_state01` | `fig4_paper1_constructive.png` |
+| MotionSense 准确率 vs `n_modes` | `fig5_motionsense_nmodes.png` |
+| 维度匹配对照 | `fig6_dimension_matched.png` |
+
 ### Paper 2 — 真实层级数据
 
 **`parent_recovery`(叶→父映射恢复率)**
@@ -115,10 +126,14 @@ ARI = (RI − E[RI]) / (max(RI) − E[RI]),对随机标签做了期望校正:1.0
 | vs 它 | +0.434,**p=0.010** | +0.455,**p=0.009** | +0.260,**p=0.007** |
 | flat GMM(自己选 K) | 0.333 | 0.303 | 0.323 |
 | vs 它 | +0.404,**p=0.012** | +0.455,**p=0.042** | +0.313,**p=0.004** |
+| flat GMM(BIC,自己选 K) | **0.737** | 0.621 | 0.573 |
+| vs 它 | **0.000,p=1.000(持平)** | +0.136,p=0.30 | +0.062,p=0.23 |
 
-**与握着 oracle 的 Ward 统计持平,显著优于其余全部方法。** 三个数据集×维度组合、九个对比全部同向,p 从 0.004 到 0.049。
+**与握着 oracle 的 Ward 统计持平,显著优于其余全部 flat 方法。** 三个数据集×维度组合、九个对比全部同向,p 从 0.004 到 0.049。
 
-**`par_ari_matched`(粗层划分)**:WOS 递归 0.497 **全场最高**(Ward 0.468,flat 0.17–0.32);RCV1 递归 0.163 **输给 Ward 0.399**(p=0.081)。一个赢一个输。
+**一个必须说明的例外**:WOS `dim=32` 上 `flat_select_bic` 的 `parent_recovery` 也是 0.737,与我们**完全相同**(p=1.000)。但它只诱导 6.3 个叶(真值 33),等于把粗层划分直接当成了叶,因此它的叶 ARI 只有 0.194。这一格是「双方都只拿到了粗层结构」的平局,不能算作我们在粗层上独胜。
+
+**`par_ari_matched`(粗层划分)**:WOS `dim=32` 递归 0.497,`flat_select_bic` 0.499(同样因为塌到 6.3 叶),Ward 0.468,其余 flat 0.17–0.32 —— 我们与 Ward 持平或略优,与 BIC 基本并列;`dim=64` 上我们 0.489 为最高。RCV1 递归 0.163 **输给 Ward 0.399**(p=0.081)。**这个指标不跨数据集复现**:WOS 上我们占优,RCV1 上 Ward 占优。
 
 **`leaf_ari`(叶层)**:递归 0.448 / 0.427 / 0.265,最好的 flat 是 0.478 / 0.481 / 0.357。两个数据集都输,RCV1 差 −0.090(p<0.001)。原因是过分裂:递归诱导 46.7/33 和 58.3/32 叶,后者已顶到 `max_depth × max_children` 的天花板。
 
