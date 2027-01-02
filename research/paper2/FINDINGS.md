@@ -95,7 +95,7 @@ From `leaf_shift >= 1.0` the flat model wins (p <= 0.04), and from `>= 2.0` deci
   chances to place a true leaf's samples under the right parent, and the recursion induces 46-49
   leaves against the flat baselines' 33-35. `ward_oracle` induces exactly 33 and still scores
   0.468/0.758, so the advantage is not purely a leaf-count artefact — but it is not clean.
-- **The features are weak.** TF-IDF + SVD(32) explains 9% of the variance and every method lands in
+- **The features are weak.** TF-IDF + SVD(32) explains 6.2% of the variance on WOS (9.0% at `dim=64`, 12.2% on RCV1) and every method lands in
   a 0.43-0.48 band on leaves, so the leaf comparison may be dominated by feature quality rather
   than by the criterion.
 - **`eps` has no headroom on WOS.** Exploratory sweep (test set, 1 seed): 0.4412 (`eps<=0.25`) →

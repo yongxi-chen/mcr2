@@ -1401,7 +1401,7 @@ construction, which the original is not; the unbalanced frequencies that remain 
 property of the kept leaves, and the recursion's over-splitting may interact with them. (ii)
 `max_children=8` exactly equals the true branching factor, so the recursion has no slack; a larger
 cap would let it over-split further, a smaller one would make it capacity-limited. (iii) SVD(32)
-explains 12.2% of the variance on RCV1 against 9.0% on WOS, and all methods score lower on RCV1
+explains 12.2% of the variance on RCV1 against 6.2% on WOS at `dim=32` (9.0% at `dim=64`), and all methods score lower on RCV1
 leaves (0.26-0.36 vs 0.43-0.48), so the dataset is harder in absolute terms and the gaps are not
 directly comparable across the two rounds. (iv) `parent_recovery` is not size-matched: the
 recursion induces 58 leaves against the flat baselines' 32-35, and more induced leaves give more
