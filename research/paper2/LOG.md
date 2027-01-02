@@ -1622,3 +1622,61 @@ about all `K`. (iii) Only `overlap=0.0` was re-run.
 
 **Next action.** As round 15: report the leaf-functional claim with its ablations; move to a
 real two-level taxonomy. No further synthetic sweeps.
+
+---
+
+## Round 21 — 聚类准确率与叶数混淆因素(`exp12_accuracy_diag.py`)
+
+**命令**
+```bash
+.venv/bin/python research/paper2/exp12_accuracy_diag.py --dataset wos  --seeds 0 1 2
+.venv/bin/python research/paper2/exp12_accuracy_diag.py --dataset rcv1 --seeds 0 1 2 \
+    --max_children 8 --out research/paper2/results/round21_rcv1
+```
+
+**设置**:与 round 19/20 完全一致(`dim=32, eps=0.5, max_depth=2, reg_rel=0.02, k_grid=[2,3,4,5,7,10,14,20,28,35]`;WOS `max_children=7`,RCV1 `max_children=8`)。3 个种子。
+
+**动机**:匹配准确率的上界是 `min(真叶数, 预测叶数)`。我们诱导 46.7/58.3 个叶而真值 33/32,所以低分有两种读法 —— 划分错,或划分对但过分裂。`leaf_ari` 分不开。用仓库已有的无标签合并 `merge_to_n_groups`(产生 `par_ari_matched` 的同一操作)压到真叶数再测。
+
+**结果(WOS dim=32)**
+
+| 方法 | 叶数 | `acc` 原始 | `acc` 叶数匹配后 | `nmi` 匹配后 |
+|---|---|---|---|---|
+| K-Means | 35.0 | 0.6337 | 0.6084 | 0.6572 |
+| flat GMM(`S_total`) | 35.0 | 0.6153 | 0.6137 | 0.6584 |
+| flat GMM(真 K) | 33.0 | 0.6088 | 0.6088 | 0.6575 |
+| Ward(真 K) | 33.0 | 0.5892 | 0.5892 | 0.6390 |
+| **OURS `induce_rate`** | 46.7 | 0.5603 | **0.5828** | 0.6462 |
+| `induce_nll` | 49.0 | 0.5571 | 0.5722 | 0.6422 |
+| flat GMM(BIC) | 6.3 | 0.1986 | 0.1986 | 0.4977 |
+
+**结果(RCV1 dim=32)**
+
+| 方法 | 叶数 | `acc` 原始 | `acc` 叶数匹配后 | `nmi` 匹配后 |
+|---|---|---|---|---|
+| flat GMM(真 K) | 32.0 | 0.4531 | 0.4531 | 0.6229 |
+| Ward(真 K) | 32.0 | 0.4455 | 0.4455 | 0.6120 |
+| K-Means | 35.0 | 0.4450 | 0.4484 | 0.6172 |
+| flat GMM(BIC) | 10.0 | 0.4319 | 0.4319 | 0.5623 |
+| flat GMM(`S_total`) | 35.0 | 0.4224 | 0.4528 | 0.6253 |
+| **OURS `induce_rate`** | 58.3 | 0.3538 | **0.4259** | 0.6083 |
+| `induce_nll` | 64.0 | 0.3440 | 0.4263 | 0.6083 |
+
+**显著性(配对,3 个种子)**
+
+| vs | WOS 原始差/p | WOS 匹配后/p | RCV1 原始差/p | RCV1 匹配后/p |
+|---|---|---|---|---|
+| Ward | −0.0289/0.17 | −0.0063/0.43 | −0.0917/0.002 | −0.0196/0.23 |
+| flat GMM(真 K) | −0.0485/0.046 | −0.0260/0.18 | −0.0992/0.024 | −0.0271/0.041 |
+| flat GMM(`S_total`) | −0.0550/0.007 | −0.0308/0.16 | −0.0685/0.010 | −0.0269/0.062 |
+| K-Means | −0.0734/0.007 | −0.0255/0.024 | −0.0912/0.002 | −0.0225/0.096 |
+
+恢复:WOS **+0.0226**,RCV1 **+0.0721**。
+
+**替代解释**
+- 叶数匹配用到了**真值数量**,是诊断不是可部署方法。
+- 合并按样本均值余弦相似度、不看层次,可能扭曲层次结构,不能用它推断层次质量。
+- 3 个种子,不显著不等于相等。
+- `flat_select_bic` 的 0.1986 是退化结果(6.3 叶),不是因为分得差。
+
+**结论**:原始准确率上我们输(WOS 第 5/7,RCV1 第 6/7)。差距的大部分是叶数造成的(RCV1 恢复 +0.072,对 Ward 和 BIC 已不显著;WOS 恢复 +0.023,对 Ward 已不显著),**但不是全部** —— 剩下 −0.02 ~ −0.03 是真实的。NMI 上与最好的方法基本并列(差 0.012–0.017)。

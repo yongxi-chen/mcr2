@@ -311,7 +311,85 @@ def fig6():
     plt.close(fig)
 
 
+def fig7():
+    """Round 6: accuracy vs window length, and where the gain lands (per-class recall)."""
+    s = pd.read_csv(os.path.join(P1, 'round06', 'sweep.csv'))
+    windows = sorted(s.window.unique())
+    show = ['p', 'p_plus_R_centered', 'p_plus_R_soft', 'R_over_p', 'R_centered',
+            'zentropy_centered', 'cov']
+    cols = {'p': '#333333', 'p_plus_R_centered': OURS, 'p_plus_R_soft': '#e08a3c',
+            'R_over_p': '#8e44ad', 'R_centered': '#2980b9', 'zentropy_centered': '#16a085',
+            'cov': '#95a5a6'}
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5.2))
+    for rep in show:
+        d = s[s.representation == rep].groupby('window').acc.mean()
+        if len(d):
+            axes[0].plot(d.index, d.values, marker='o', color=cols.get(rep, BASE),
+                         label=rep, lw=2.4 if rep == 'p_plus_R_centered' else 1.4,
+                         ms=6 if rep == 'p_plus_R_centered' else 4)
+    axes[0].set_xscale('log')
+    axes[0].set_xticks(windows)
+    axes[0].set_xticklabels([str(w) for w in windows])
+    axes[0].set_xlabel('window length (samples at 50 Hz)')
+    axes[0].set_ylabel('6-class activity accuracy')
+    axes[0].set_title('Round 6 — accuracy vs window length\n'
+                      '(mean of 5 subject-independent splits, eps=0.03)', fontsize=10)
+    axes[0].legend(fontsize=8); axes[0].grid(alpha=0.3)
+
+    # per-class recall at window 128: where does the gain land?
+    d = s[(s.window == 128) & (s.representation.isin(['p', 'p_plus_R_centered']))]
+    rc = [c for c in d.columns if c.startswith('recall_')]
+    names = [c[7:] for c in rc]
+    pv = [d[d.representation == 'p'][c].mean() for c in rc]
+    ov = [d[d.representation == 'p_plus_R_centered'][c].mean() for c in rc]
+    x = np.arange(len(names)); w = 0.38
+    axes[1].bar(x - w / 2, pv, w, label='p (probabilities alone)', color='#7f8c8d')
+    axes[1].bar(x + w / 2, ov, w, label='p + R_centered (ours)', color=OURS)
+    for i, (a, b) in enumerate(zip(pv, ov)):
+        axes[1].text(i, max(a, b) + 0.02, '%+.3f' % (b - a), ha='center', fontsize=8,
+                     color=OURS if b > a else '#1f6f3f')
+    axes[1].set_xticks(x); axes[1].set_xticklabels(names, fontsize=9)
+    axes[1].set_ylim(0, 1.12)
+    axes[1].set_ylabel('per-class recall')
+    axes[1].set_title('Round 6 — the gain lands where p alone fails\n'
+                      '(window 128, mean of 5 splits)', fontsize=10)
+    axes[1].legend(fontsize=8); axes[1].grid(alpha=0.3, axis='y')
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, 'fig7_accuracy_window.png'), dpi=150)
+    plt.close(fig)
+
+
+def fig8():
+    """Round 21: clustering accuracy, raw vs leaf-count-matched, on both real datasets."""
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5.4), sharey=True)
+    for ax, (d, lab) in zip(axes, [('round21', 'WOS-11967  (true leaves = 33)'),
+                                   ('round21_rcv1', 'RCV1-v2  (true leaves = 32)')]):
+        m = pd.read_csv(os.path.join(P2, d, 'sweep_mean.csv'))
+        m = m.sort_values('leaf_acc', ascending=True)
+        y = np.arange(len(m)); h = 0.38
+        c_raw = [OURS if mm == 'induce_rate' else '#b0b8bd' for mm in m.method]
+        ax.barh(y + h / 2, m.leaf_acc, h, color=c_raw, label='raw acc')
+        c_m = [OURS if mm == 'induce_rate' else STRONG for mm in m.method]
+        ax.barh(y - h / 2, m.leaf_acc_matched, h, color=c_m, alpha=0.85,
+                label='acc after merging to the true leaf count')
+        for i, r in enumerate(m.itertuples()):
+            ax.text(max(r.leaf_acc, r.leaf_acc_matched) + 0.008, i,
+                    '%.0f leaves' % r.n_leaves, va='center', fontsize=7.5, color='#555555')
+        ax.set_yticks(y); ax.set_yticklabels(m.method, fontsize=8.5)
+        ax.set_xlim(0, 0.78)
+        ax.set_xlabel('clustering accuracy (Hungarian-matched)')
+        ax.set_title('%s\nred = ours, dark = matched projection, grey = raw' % lab, fontsize=10)
+        ax.grid(alpha=0.3, axis='x')
+        ax.legend(fontsize=7.5, loc='lower right')
+    fig.suptitle('Round 21 — on accuracy we lose; most of the gap is leaf count, not partition quality',
+                 fontsize=11)
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.savefig(os.path.join(OUT, 'fig8_accuracy_leaves.png'), dpi=150)
+    plt.close(fig)
+
+
+
 if __name__ == '__main__':
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); fig8()
     for f in sorted(os.listdir(OUT)):
         print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')

@@ -1,0 +1,15 @@
+{
+  "dataset": "rcv1",
+  "dim": 32,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "eps": 0.5,
+  "max_depth": 2,
+  "max_children": 8,
+  "reg_rel": 0.02,
+  "test_size": 0.3,
+  "out": "research/paper2/results/round21_rcv1"
+}

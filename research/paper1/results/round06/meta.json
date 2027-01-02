@@ -1,0 +1,23 @@
+{
+  "n_modes": [
+    8
+  ],
+  "epss": [
+    0.03
+  ],
+  "windows": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "n_train_subjects": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "out": "/home/user/mcr2/research/paper1/results/round06"
+}
